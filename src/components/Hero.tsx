@@ -64,7 +64,7 @@ export default function Hero() {
           <div className="mx-auto max-w-[1200px] px-8 md:px-12 mb-6">
             <ScrollReveal stagger={5}>
               <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-text-on-dark/30">
-                Trusted by financial and technology brands.
+                Trusted by global financial and technology brands.
               </p>
             </ScrollReveal>
           </div>

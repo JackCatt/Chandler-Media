@@ -15,7 +15,7 @@ export default function Problem() {
 
         <ScrollReveal stagger={1}>
           <h2 className="text-[1.75rem] sm:text-[2.1rem] md:text-[2.5rem] font-bold leading-[1.15] tracking-[-0.025em] text-foreground mb-8">
-            You&rsquo;re not short on expertise,you&rsquo;re short on time
+            You&rsquo;re not short on expertise, you&rsquo;re short on time
             to turn it into content.
           </h2>
         </ScrollReveal>

@@ -9,7 +9,7 @@ const steps = [
   {
     num: "02",
     title: "Film the interview",
-    desc: "A calm, professional shoot,on-site or remote,that gets the best out of your customer in a single session.",
+    desc: "A calm, professional shoot, on-site or remote, that gets the best out of your customer in a single session.",
   },
   {
     num: "03",
