@@ -47,16 +47,13 @@ export default function Hero() {
 
           <ScrollReveal stagger={2}>
             <div className="relative w-full aspect-[4/3] border border-border-dark rounded-lg overflow-hidden">
-              <video
-                className="absolute inset-0 w-full h-full object-cover"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-              >
-                <source src="/showreel.mp4" type="video/mp4" />
-              </video>
+              <iframe
+                className="absolute inset-0 w-full h-full"
+                src="https://www.youtube.com/embed/BzWvN3N8Yjg?autoplay=1&mute=1&loop=1&playlist=BzWvN3N8Yjg&controls=0&showinfo=0&rel=0&start=11&modestbranding=1"
+                title="Chandler Media Showreel"
+                allow="autoplay; encrypted-media"
+                allowFullScreen
+              />
             </div>
           </ScrollReveal>
         </div>

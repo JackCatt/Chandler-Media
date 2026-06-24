@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import ScrollReveal from "./ScrollReveal";
 
@@ -9,21 +9,25 @@ const caseStudies = [
     tag: "Fintech · Payments",
     title: "Lightspeed",
     desc: "The story of a Lightspeed customer and the partnership behind their success.",
-    video: "/showreel.mp4",
+    youtubeId: "aAFTsUskkqk",
+    youtubeStart: 2,
     thumbnail: "/thumb-lightspeed.png",
   },
   {
     tag: "VC · Investment",
     title: "Maven Investment Partners",
-    desc: "Showcasing how one of Maven’s investee companies is putting their funding to work.",
-    video: "/video-maven.mov",
+    desc: "Showcasing how one of Maven's investee companies is putting their funding to work.",
+    youtubeId: null,
+    youtubeStart: 0,
     thumbnail: "/thumb-maven.png",
+    video: "/video-maven.mov",
   },
   {
     tag: "Financial Services",
     title: "Company Watch",
-    desc: "A filmed conversation between Company Watch’s founder and a market specialist, built to deliver genuine thought leadership.",
-    video: "/video-companywatch.mp4",
+    desc: "A filmed conversation between Company Watch's founder and a market specialist, built to deliver genuine thought leadership.",
+    youtubeId: "aGqoYMRGuCw",
+    youtubeStart: 0,
     thumbnail: null,
   },
 ];
@@ -33,36 +37,34 @@ function VideoCard({
 }: {
   study: (typeof caseStudies)[number];
 }) {
-  const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
-
-  const togglePlay = () => {
-    const v = ref.current;
-    if (!v) return;
-    if (v.paused) {
-      v.play();
-      setPlaying(true);
-    } else {
-      v.pause();
-      setPlaying(false);
-    }
-  };
 
   return (
     <div className="group">
       <div
         className="relative aspect-[16/10] rounded-lg overflow-hidden cursor-pointer mb-5 border border-border-dark group-hover:border-text-on-dark/[0.12] transition-[border-color] duration-300"
-        onClick={togglePlay}
+        onClick={() => !playing && setPlaying(true)}
       >
-        <video
-          ref={ref}
-          className={`absolute inset-0 w-full h-full object-cover ${!playing ? "opacity-0" : ""}`}
-          playsInline
-          preload="metadata"
-        >
-          <source src={study.video} />
-        </video>
-        {study.thumbnail && !playing && (
+        {playing && study.youtubeId && (
+          <iframe
+            className="absolute inset-0 w-full h-full"
+            src={`https://www.youtube.com/embed/${study.youtubeId}?autoplay=1&rel=0&start=${study.youtubeStart}&modestbranding=1`}
+            title={study.title}
+            allow="autoplay; encrypted-media"
+            allowFullScreen
+          />
+        )}
+        {playing && !study.youtubeId && "video" in study && (
+          <video
+            className="absolute inset-0 w-full h-full object-cover"
+            autoPlay
+            playsInline
+            controls
+          >
+            <source src={(study as { video: string }).video} />
+          </video>
+        )}
+        {!playing && study.thumbnail && (
           <Image
             src={study.thumbnail}
             alt={study.title}
@@ -70,15 +72,14 @@ function VideoCard({
             className="object-cover brightness-[0.6]"
           />
         )}
-        {!study.thumbnail && !playing && (
-          <video
-            className="absolute inset-0 w-full h-full object-cover brightness-[0.6]"
-            preload="metadata"
-            muted
-            playsInline
-          >
-            <source src={study.video} />
-          </video>
+        {!playing && !study.thumbnail && study.youtubeId && (
+          <Image
+            src={`https://img.youtube.com/vi/${study.youtubeId}/hqdefault.jpg`}
+            alt={study.title}
+            fill
+            className="object-cover brightness-[0.6]"
+            unoptimized
+          />
         )}
         {!playing && (
           <div className="absolute inset-0 flex items-center justify-center">

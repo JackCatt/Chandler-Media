@@ -44,3 +44,8 @@ public/video-companywatch.mp4
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+public/file.svg
+public/globe.svg
+public/next.svg
+public/vercel.svg
+public/logo-bloomberg.png
