@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --dark: #17161B;
+  --text-on-dark: #F5F4F0;
+  --cream: #F5F4F0;
+  --white: #F9F9F8;
+  --foreground: #17161B;
+  --accent: #F51B1A;
+  --accent-hover: #D91816;
+  --muted: #7A7872;
+  --muted-dark: rgba(245, 244, 240, 0.5);
+  --border-light: #E5E3DD;
+  --border-dark: rgba(245, 244, 240, 0.08);
+}
+
+@theme inline {
+  --color-dark: var(--dark);
+  --color-text-on-dark: var(--text-on-dark);
+  --color-cream: var(--cream);
+  --color-white-section: var(--white);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-muted: var(--muted);
+  --color-muted-dark: var(--muted-dark);
+  --color-border-light: var(--border-light);
+  --color-border-dark: var(--border-dark);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--cream);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.dark-section {
+  background-color: var(--dark);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 24px,
+    rgba(245, 244, 240, 0.02) 24px,
+    rgba(245, 244, 240, 0.02) 25px
+  );
+}
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: 0.05s; }
+.stagger-2 { transition-delay: 0.1s; }
+.stagger-3 { transition-delay: 0.15s; }
+.stagger-4 { transition-delay: 0.2s; }
+.stagger-5 { transition-delay: 0.25s; }
+.stagger-6 { transition-delay: 0.3s; }
