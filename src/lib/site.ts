@@ -1,0 +1,94 @@
+/*
+  Site-wide settings. Change contact details, prices and the client list here,
+  not in the page components. Anything marked CHECK still needs confirming.
+*/
+
+export const site = {
+  name: "Chandler Media",
+  url: "https://chandlermedia.co.uk",
+  tagline: "The case study team for fintech, financial services and B2B tech.",
+  description:
+    "Case study films for fintech, financial services and B2B tech brands. One customer interview becomes a hero film, social cut-downs, sales snippets, stills and a written case study.",
+
+  // CHECK: which address should enquiries go to? (The old site used both jack@ and katie@.)
+  email: "jack@chandlermedia.co.uk",
+
+  // CHECK: Calendly / Cal.com / HubSpot link for the 15-minute call.
+  // Until it's set, "Book a call" buttons go to the contact page.
+  bookingUrl: "/contact#book",
+
+  // CHECK: the old link pointed at the LinkedIn admin dashboard, which visitors can't open.
+  linkedinUrl: "https://www.linkedin.com/company/35681739/",
+
+  // CHECK: company number for the footer.
+  companyNumber: "",
+
+  showreel: {
+    youtubeId: "BzWvN3N8Yjg",
+    start: 11,
+    // CHECK: a custom poster frame would look sharper than YouTube's thumbnail.
+    poster: undefined as string | undefined,
+  },
+};
+
+export const nav = [
+  { href: "/case-studies", label: "Case studies" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/about", label: "About" },
+];
+
+/*
+  Prices are per case study, excluding VAT. CHECK: all prices are placeholders.
+*/
+export const plans = [
+  {
+    id: "single",
+    kicker: "One take",
+    name: "Single case study",
+    price: 2750,
+    unit: "per case study",
+    films: 1,
+    summary: "Try us with one customer story.",
+    points: ["The full kit, start to finish", "Pay on delivery"],
+  },
+  {
+    id: "six",
+    kicker: "The series",
+    name: "6-month programme",
+    price: 2400,
+    unit: "per case study",
+    films: 6,
+    summary: "Six case studies, one a month, billed monthly.",
+    points: ["A steady flow of proof for sales", "Save £350 on every case study"],
+    featured: true,
+  },
+  {
+    id: "twelve",
+    kicker: "The full season",
+    name: "12-month programme",
+    price: 2200,
+    unit: "per case study",
+    films: 12,
+    summary: "Twelve case studies, one a month, billed monthly.",
+    points: ["A year of customer stories", "Save £550 on every case study"],
+  },
+];
+
+/*
+  Client logos. Files live in /public/logos and are single-colour PNGs.
+  CHECK: logos still needed for CFA UK, Roma Finance and BuyAssociation.
+  CHECK: should Tenzo, ClearCourse and Shopline stay?
+*/
+export const clients = [
+  { name: "Company Watch", logo: "/logos/companywatch.png", width: 479 },
+  { name: "Maven", logo: "/logos/maven.png", width: 411 },
+  { name: "Lightspeed", logo: "/logos/lightspeed.png", width: 349 },
+  { name: "Lanware", logo: "/logos/lanware.png", width: 301 },
+  { name: "Tenzo", logo: "/logos/tenzo.png", width: 253 },
+  { name: "ClearCourse", logo: "/logos/clearcourse.png", width: 457 },
+  { name: "Shopline", logo: "/logos/shopline.png", width: 500 },
+];
+
+export const formatPrice = (n: number) =>
+  "£" + n.toLocaleString("en-GB", { maximumFractionDigits: 0 });

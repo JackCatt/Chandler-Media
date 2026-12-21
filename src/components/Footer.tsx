@@ -1,51 +1,93 @@
 import Image from "next/image";
+import Link from "next/link";
+import { site } from "@/lib/site";
+import Check from "./Check";
+
+const columns = [
+  {
+    title: "Work",
+    links: [
+      { href: "/case-studies", label: "Case studies" },
+      { href: "/how-it-works", label: "How it works" },
+      { href: "/pricing", label: "Pricing" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/about", label: "About" },
+      { href: "/faq", label: "FAQ" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
-    <footer className="dark-section text-text-on-dark py-16 md:py-20 px-8 md:px-12">
+    <footer className="dark-section text-text-on-dark px-6 md:px-12 pt-16 pb-10 md:pt-20">
       <div className="mx-auto max-w-[1200px]">
-        <div className="grid md:grid-cols-2 gap-10 md:gap-20">
+        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-10">
           <div>
-            <div className="mb-4">
-              <Image
-                src="/logo-white.png"
-                alt="Chandler Media"
-                width={180}
-                height={32}
-                className="h-5 w-auto"
-              />
-            </div>
-            <p className="text-[13px] leading-[1.7] text-muted-dark max-w-sm">
-              The customer-story team for financial &amp; technology brands.
-            </p>
+            <Image
+              src="/logo-white.png"
+              alt="Chandler Media"
+              width={180}
+              height={28}
+              className="mb-4 h-5 w-auto"
+            />
+            <p className="max-w-xs text-[14px] leading-[1.7] text-muted-dark">{site.tagline}</p>
           </div>
 
-          <div className="md:text-right">
-            <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-text-on-dark/30 mb-3">
-              Contact
+          {columns.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-dark">
+                {col.title}
+              </p>
+              <ul className="space-y-2.5">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      className="text-[14px] text-text-on-dark/80 hover:text-text-on-dark transition-colors duration-200"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          <div>
+            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-dark">
+              Say hello
             </p>
             <a
-              href="mailto:jack@chandlermedia.co.uk"
-              className="text-[13px] text-text-on-dark/70 hover:text-text-on-dark transition-colors duration-200 block mb-1"
+              href={`mailto:${site.email}`}
+              className="mb-2.5 block text-[14px] text-text-on-dark/80 hover:text-text-on-dark transition-colors duration-200"
             >
-              jack@chandlermedia.co.uk
+              {site.email}
             </a>
-            {/* PLACEHOLDER: Replace with real LinkedIn URL */}
             <a
-              href="https://www.linkedin.com/company/35681739/admin/dashboard/"
+              href={site.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[13px] text-text-on-dark/70 hover:text-text-on-dark transition-colors duration-200"
+              className="text-[14px] text-text-on-dark/80 hover:text-text-on-dark transition-colors duration-200"
             >
-              LinkedIn
+              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
         </div>
 
-        <div className="mt-16 pt-6 border-t border-border-dark">
-          <p className="text-[11px] text-text-on-dark/30">
-            &copy; 2026 chandlermedia -all rights reserved.
+        <div className="mt-16 flex flex-col gap-3 border-t border-border-dark pt-6 text-[12px] text-muted-dark md:flex-row md:items-center md:justify-between">
+          <p>
+            &copy; {new Date().getFullYear()} Chandler Media Ltd. Registered in England and Wales
+            {site.companyNumber ? `, no. ${site.companyNumber}` : <> <Check note="company number" /></>}
+            .
           </p>
+          <Link href="/privacy" className="hover:text-text-on-dark transition-colors duration-200">
+            Privacy
+          </Link>
         </div>
       </div>
     </footer>

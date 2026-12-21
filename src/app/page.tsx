@@ -1,25 +1,32 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import Problem from "@/components/Problem";
-import WhatYouGet from "@/components/WhatYouGet";
-import HowItWorks from "@/components/HowItWorks";
-import Proof from "@/components/Proof";
-import ClosingCTA from "@/components/ClosingCTA";
-import Footer from "@/components/Footer";
+import type { Metadata } from "next";
+import Hero from "@/components/home/Hero";
+import Logos from "@/components/home/Logos";
+import Kit from "@/components/home/Kit";
+import Work from "@/components/home/Work";
+import Process from "@/components/home/Process";
+import Buy from "@/components/home/Buy";
+import Testimonial from "@/components/home/Testimonial";
+import CTABand from "@/components/CTABand";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: { absolute: `${site.name} | Case study films for fintech, financial services and B2B tech` },
+  description:
+    "We turn your happiest customer into a case study film plus social cut-downs, sales snippets, stills and a written case study. From £2,200 per case study.",
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
     <>
-      <Nav />
-      <main>
-        <Hero />
-        <Problem />
-        <WhatYouGet />
-        <HowItWorks />
-        <Proof />
-        <ClosingCTA />
-      </main>
-      <Footer />
+      <Hero />
+      <Logos />
+      <Kit />
+      <Work />
+      <Process />
+      <Buy />
+      <Testimonial />
+      <CTABand label="Sc. 05 — Action" />
     </>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono } from "next/font/google";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -16,9 +18,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Chandler Media -Outsourced video content for financial & technology brands",
-  description:
-    "The outsourced video content team for financial, fintech and technology brands -turning customer success and expertise into content that builds trust and wins clients.",
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} | Case study films for fintech and B2B tech`,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
+  openGraph: {
+    type: "website",
+    locale: "en_GB",
+    siteName: site.name,
+  },
 };
 
 export default function RootLayout({
@@ -28,10 +38,19 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-GB"
       className={`${inter.variable} ${geistMono.variable} antialiased`}
+      suppressHydrationWarning
     >
-      <body>{children}</body>
+      <head>
+        {/* Lets the CSS hide scroll-reveal content only when JavaScript is running. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body>
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
