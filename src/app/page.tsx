@@ -7,12 +7,13 @@ import Process from "@/components/home/Process";
 import Buy from "@/components/home/Buy";
 import Testimonial from "@/components/home/Testimonial";
 import CTABand from "@/components/CTABand";
-import { site } from "@/lib/site";
+import { site, showPrices } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} | Case study films for fintech, financial services and B2B tech` },
-  description:
-    "We turn your happiest customer into a case study film plus social cut-downs, sales snippets, stills and a written case study. From £2,200 per case study.",
+  description: `We turn your happiest customer into a case study film plus social cut-downs, sales snippets, stills and a written case study.${
+    showPrices ? " From £2,200 per case study." : ""
+  }`,
   alternates: { canonical: "/" },
 };
 

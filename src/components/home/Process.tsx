@@ -1,7 +1,8 @@
 import Link from "next/link";
 import ScrollReveal from "../ScrollReveal";
 import SectionLabel from "../SectionLabel";
-import Check from "../Check";
+import { Draft } from "../Check";
+import { isLive, showDrafts } from "@/lib/site";
 
 // CHECK: the "your time" estimates and turnaround.
 const steps = [
@@ -17,7 +18,7 @@ const steps = [
   },
   {
     title: "We film the interview",
-    desc: "A relaxed conversation, on site or remote. Most customers say it was easier than they expected.",
+    desc: "A relaxed conversation, on site or remote. We put your customer at ease, so it feels like a chat, not a grilling.",
     time: "Optional",
   },
   {
@@ -43,8 +44,8 @@ export default function Process() {
           </h2>
           <p className="text-[16px] leading-[1.75] text-muted">
             Chasing customers, booking diaries, wrangling approvals. That&rsquo;s usually why case
-            studies stall. It&rsquo;s our job, not yours. All in, expect to spend under two hours on
-            each one <Check />.
+            studies stall. It&rsquo;s our job, not yours.{" "}
+            <Draft note="time estimate">All in, expect to spend under two hours on each one.</Draft>
           </p>
         </div>
 
@@ -56,6 +57,7 @@ export default function Process() {
               </span>
               <h3 className="mb-2 text-[17px] font-semibold leading-snug">{s.title}</h3>
               <p className="mb-6 text-[14px] leading-[1.7] text-muted">{s.desc}</p>
+              {showDrafts && (
               <p className="mt-auto inline-flex items-center gap-2 self-start rounded-full border border-border-light bg-white-section px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                   <circle cx="6" cy="6" r="5" stroke="currentColor" strokeWidth="1.2" />
@@ -67,17 +69,20 @@ export default function Process() {
                   {s.time}
                 </span>
               </p>
+              )}
             </ScrollReveal>
           ))}
         </ol>
 
         <div className="mt-8 flex flex-col gap-3 text-[14px] text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            Typically three to four weeks from filming to delivery <Check />.
+            <Draft note="turnaround">Typically three to four weeks from filming to delivery.</Draft>
           </p>
-          <Link href="/how-it-works" className="font-medium text-accent-ink hover:underline underline-offset-4">
-            The full process →
-          </Link>
+          {isLive("/how-it-works") && (
+            <Link href="/how-it-works" className="font-medium text-accent-ink hover:underline underline-offset-4">
+              The full process →
+            </Link>
+          )}
         </div>
       </div>
     </section>

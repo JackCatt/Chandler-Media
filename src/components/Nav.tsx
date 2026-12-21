@@ -4,9 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
-export default function Nav() {
+type NavItem = { href: string; label: string };
+
+/* Nav items are passed in from the server layout, so they always match the live page list. */
+export default function Nav({ items }: { items: NavItem[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -62,7 +65,7 @@ export default function Nav() {
 
         <nav aria-label="Main" className="hidden md:flex items-center gap-8">
           <ul className="flex items-center gap-7">
-            {nav.map((item) => {
+            {items.map((item) => {
               const current = pathname.startsWith(item.href);
               return (
                 <li key={item.href}>
@@ -107,7 +110,7 @@ export default function Nav() {
         className="md:hidden border-t border-border-dark px-6 pb-8 pt-4"
       >
         <ul className="mb-6">
-          {nav.map((item) => (
+          {items.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
@@ -125,13 +128,15 @@ export default function Nav() {
 }
 
 function NavCta({ full = false }: { full?: boolean }) {
-  return (
-    <Link
-      href={site.bookingUrl}
-      className={`inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold text-white bg-accent-strong rounded hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-dark transition-colors duration-200 ${
-        full ? "w-full py-3.5 text-[15px]" : ""
-      }`}
-    >
+  const cls = `inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold text-white bg-accent-strong rounded hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-dark transition-colors duration-200 ${
+    full ? "w-full py-3.5 text-[15px]" : ""
+  }`;
+  return /^(https?:|mailto:)/.test(site.bookingUrl) ? (
+    <a href={site.bookingUrl} className={cls}>
+      Book a call
+    </a>
+  ) : (
+    <Link href={site.bookingUrl} className={cls}>
       Book a call
     </Link>
   );

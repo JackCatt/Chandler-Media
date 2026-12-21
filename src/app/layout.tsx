@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { site } from "@/lib/site";
+import { nav, site } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -47,7 +47,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
-        <Nav />
+        <Nav items={nav} />
         <main id="main">{children}</main>
         <Footer />
       </body>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatPrice, plans, site } from "@/lib/site";
+import { formatPrice, isLive, plans, showPrices, site } from "@/lib/site";
 import Button from "../Button";
 import ScrollReveal from "../ScrollReveal";
 import SectionLabel from "../SectionLabel";
@@ -16,7 +16,7 @@ export default function Buy() {
           </h2>
           <p className="text-[16px] leading-[1.75] text-muted">
             Every option includes the full kit. Programmes give you a steady flow of new stories and
-            a lower price per case study <Check note="prices" />.
+            a lower price per case study<Check note="prices" />.
           </p>
         </div>
 
@@ -36,6 +36,7 @@ export default function Buy() {
                     {p.kicker}
                   </p>
                   <h3 className="mb-6 text-[19px] font-semibold">{p.name}</h3>
+                  {showPrices && (<>
                   <p className="mb-1 flex items-baseline gap-2">
                     <span className="text-[2.6rem] font-bold tracking-[-0.03em] leading-none">
                       {formatPrice(p.price)}
@@ -47,11 +48,12 @@ export default function Buy() {
                       ? p.unit
                       : `${p.unit} · ${formatPrice(p.price)} a month for ${p.films} months`}
                   </p>
+                  </>)}
                   <p className={`mb-5 text-[15px] leading-[1.65] ${dark ? "text-text-on-dark" : "text-foreground"}`}>
                     {p.summary}
                   </p>
                   <ul className={`mb-8 space-y-2 text-[14px] ${dark ? "text-muted-dark" : "text-muted"}`}>
-                    {p.points.map((pt) => (
+                    {p.points.filter((pt) => showPrices || !pt.includes("£")).map((pt) => (
                       <li key={pt} className="flex gap-2.5">
                         <span className="mt-[0.55em] h-1 w-3 shrink-0 bg-accent" aria-hidden="true" />
                         {pt}
@@ -71,6 +73,7 @@ export default function Buy() {
           })}
         </div>
 
+        {showPrices && (
         <div className="mt-10 grid gap-6 rounded-lg border border-border-light p-7 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-10 md:p-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent-ink">The maths</p>
           <p className="text-[17px] leading-[1.6]">
@@ -80,10 +83,13 @@ export default function Buy() {
               only has to help win one to earn its keep. Everything after that is profit.
             </span>
           </p>
-          <Link href="/pricing" className="whitespace-nowrap font-medium text-accent-ink hover:underline underline-offset-4">
-            Pricing in detail →
-          </Link>
+          {isLive("/pricing") && (
+            <Link href="/pricing" className="whitespace-nowrap font-medium text-accent-ink hover:underline underline-offset-4">
+              Pricing in detail →
+            </Link>
+          )}
         </div>
+        )}
       </div>
     </section>
   );

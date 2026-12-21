@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { isLive, site } from "@/lib/site";
 import Check from "./Check";
 
-const columns = [
+const allColumns = [
   {
     title: "Work",
     links: [
@@ -22,11 +22,16 @@ const columns = [
   },
 ];
 
+// Only link to pages that exist on the live site.
+const columns = allColumns
+  .map((col) => ({ ...col, links: col.links.filter((l) => isLive(l.href)) }))
+  .filter((col) => col.links.length > 0);
+
 export default function Footer() {
   return (
     <footer className="dark-section text-text-on-dark px-6 md:px-12 pt-16 pb-10 md:pt-20">
       <div className="mx-auto max-w-[1200px]">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-10">
+        <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(var(--cols),1fr)_1.2fr] md:gap-10" style={{ "--cols": columns.length } as React.CSSProperties}>
           <div>
             <Image
               src="/logo-white.png"
@@ -82,12 +87,14 @@ export default function Footer() {
         <div className="mt-16 flex flex-col gap-3 border-t border-border-dark pt-6 text-[12px] text-muted-dark md:flex-row md:items-center md:justify-between">
           <p>
             &copy; {new Date().getFullYear()} Chandler Media Ltd. Registered in England and Wales
-            {site.companyNumber ? `, no. ${site.companyNumber}` : <> <Check note="company number" /></>}
+            {site.companyNumber ? `, no. ${site.companyNumber}` : <Check note="company number" />}
             .
           </p>
-          <Link href="/privacy" className="hover:text-text-on-dark transition-colors duration-200">
-            Privacy
-          </Link>
+          {isLive("/privacy") && (
+            <Link href="/privacy" className="hover:text-text-on-dark transition-colors duration-200">
+              Privacy
+            </Link>
+          )}
         </div>
       </div>
     </footer>

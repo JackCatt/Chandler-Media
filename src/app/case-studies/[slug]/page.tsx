@@ -8,6 +8,7 @@ import CTABand from "@/components/CTABand";
 import SectionLabel from "@/components/SectionLabel";
 import ScrollReveal from "@/components/ScrollReveal";
 import Check from "@/components/Check";
+import { showDrafts } from "@/lib/site";
 import { getCaseStudies, getCaseStudy, posterFor, toSummary } from "@/lib/case-studies";
 
 export const dynamicParams = false;
@@ -75,7 +76,7 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
       ) : null,
     },
     { label: "The result", text: study.result, extra: null },
-  ];
+  ].filter((b) => showDrafts || b.text); // empty blocks are left out of the live site
 
   return (
     <>
@@ -129,7 +130,12 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
 
       <section className="bg-cream px-6 md:px-12 pt-16 pb-20 md:pt-24 md:pb-28">
         <div className="mx-auto max-w-[1200px]">
-          <ol className="grid gap-px overflow-hidden rounded-lg border border-border-light bg-border-light md:grid-cols-3">
+          {blocks.length > 0 && (
+          <ol
+            className={`grid gap-px overflow-hidden rounded-lg border border-border-light bg-border-light ${
+              ["", "max-w-[760px]", "md:grid-cols-2", "md:grid-cols-3"][blocks.length]
+            }`}
+          >
             {blocks.map((b, i) => (
               <li key={b.label} className="bg-white-section p-7 md:p-8">
                 <h2 className="mb-4 font-mono text-[12px] uppercase tracking-[0.16em] text-muted">
@@ -144,6 +150,7 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
               </li>
             ))}
           </ol>
+          )}
 
           {(study.quote || study.results.length > 0) && (
             <div className="mt-16 grid gap-12 md:grid-cols-[1.3fr_1fr] md:gap-16">

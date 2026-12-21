@@ -14,8 +14,13 @@ export const site = {
   email: "jack@chandlermedia.co.uk",
 
   // CHECK: Calendly / Cal.com / HubSpot link for the 15-minute call.
-  // Until it's set, "Book a call" buttons go to the contact page.
-  bookingUrl: "/contact#book",
+  // Until it's set, "Book a call" buttons open an email.
+  bookingUrl:
+    "mailto:jack@chandlermedia.co.uk?subject=Booking%20a%2015-minute%20call%20with%20Chandler%20Media",
+
+  // CHECK: set to true once the prices in `plans` are confirmed.
+  // Until then, prices only show on local and preview builds, not the live site.
+  pricesConfirmed: false,
 
   // CHECK: the old link pointed at the LinkedIn admin dashboard, which visitors can't open.
   linkedinUrl: "https://www.linkedin.com/company/35681739/",
@@ -31,15 +36,36 @@ export const site = {
   },
 };
 
+/*
+  Draft mode. Locally (SHOW_DRAFTS=1) and on Vercel preview builds, CHECK
+  tags and unconfirmed copy are visible so nothing gets forgotten. On the live
+  site they are hidden, along with anything that is still a placeholder.
+*/
+export const showDrafts =
+  process.env.SHOW_DRAFTS === "1" || process.env.VERCEL_ENV === "preview";
+
+export const showPrices = site.pricesConfirmed || showDrafts;
+
+/*
+  Pages that exist. Links to anything else are hidden on the live site, so
+  visitors never hit a 404. Add each page here as it's built.
+*/
+export const livePages = ["/", "/case-studies"];
+
+export const isLive = (href: string) =>
+  showDrafts || livePages.some((p) => href === p || href.startsWith(p + "#") || href.startsWith(p + "?"));
+
 /** The sector filter on /case-studies appears once there are this many films. */
 export const MIN_CASE_STUDIES_FOR_FILTER = 6;
 
-export const nav = [
+const allNav = [
   { href: "/case-studies", label: "Case studies" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
 ];
+
+export const nav = allNav.filter((item) => isLive(item.href));
 
 /*
   Prices are per case study, excluding VAT. CHECK: all prices are placeholders.
@@ -53,7 +79,7 @@ export const plans = [
     unit: "per case study",
     films: 1,
     summary: "Try us with one customer story.",
-    points: ["The full kit, start to finish", "Pay on delivery"],
+    points: ["The full kit, start to finish", "One customer, one complete story"],
   },
   {
     id: "six",

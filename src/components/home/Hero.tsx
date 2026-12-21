@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatPrice, plans, site } from "@/lib/site";
+import { formatPrice, plans, showPrices, site } from "@/lib/site";
 import { posterFor } from "@/lib/case-studies";
 import Button from "../Button";
 import VideoPlayer from "../VideoPlayer";
@@ -41,9 +41,11 @@ export default function Hero() {
                 See the work
               </Button>
             </div>
-            <p className="font-mono text-[11px] tracking-[0.08em] text-muted-dark">
-              [ from {formatPrice(from)} per case study + VAT <Check /> ]
-            </p>
+            {showPrices && (
+              <p className="font-mono text-[11px] tracking-[0.08em] text-muted-dark">
+                [ from {formatPrice(from)} per case study + VAT<Check note="prices" /> ]
+              </p>
+            )}
           </div>
         </div>
       </div>

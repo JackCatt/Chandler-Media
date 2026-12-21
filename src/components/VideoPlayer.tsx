@@ -87,8 +87,10 @@ export default function VideoPlayer({
               </span>
             </button>
           ) : (
-            <p className="absolute inset-0 flex items-center justify-center font-mono text-[11px] tracking-[0.18em] uppercase text-text-on-dark/80">
-              Film coming soon
+            <p className="absolute inset-0 flex items-center justify-center">
+              <span className="rounded-full bg-dark/80 px-4 py-2 font-mono text-[11px] tracking-[0.18em] uppercase text-text-on-dark backdrop-blur-sm">
+                Film coming soon
+              </span>
             </p>
           )}
         </>

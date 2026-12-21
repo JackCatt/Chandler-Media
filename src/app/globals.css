@@ -135,6 +135,7 @@ body {
   border-radius: 3px;
   vertical-align: 0.15em;
   white-space: nowrap;
+  margin-left: 0.4em;
 }
 
 /* Written case study text (rendered from Markdown). */
