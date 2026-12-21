@@ -9,21 +9,15 @@ poster: "/case-studies/maven.jpg"
 featured: true
 order: 2
 duration: ""
+# The three short blocks under the film. One or two sentences each.
+# CHECK: fill in the challenge and result. Leave a field empty to show a CHECK tag.
+challenge: ""
+solution: "A film showing one of Maven's investee companies putting their funding to work."
+result: ""
 quote: ""
 quoteName: ""
 quoteRole: ""
 results: []
+# CHECK: confirm what was delivered for this project
 deliverables: ["Hero film", "Social cut-downs", "Stills and pull quotes"]
 ---
-
-## The challenge
-
-CHECK: What did Maven need the film to do?
-
-## What we made
-
-CHECK: Confirm what was delivered for this project.
-
-## The result
-
-CHECK: How has Maven used the film?

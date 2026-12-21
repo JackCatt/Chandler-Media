@@ -28,6 +28,10 @@ export type CaseStudy = {
   duration?: string;
   featured: boolean;
   order: number;
+  /** One or two sentences each: the scannable core of every case study. */
+  challenge?: string;
+  solution?: string;
+  result?: string;
   quote?: string;
   quoteName?: string;
   quoteRole?: string;

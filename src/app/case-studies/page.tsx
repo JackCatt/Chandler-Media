@@ -4,6 +4,7 @@ import PageHeader from "@/components/PageHeader";
 import CTABand from "@/components/CTABand";
 import { FilterableGrid, Grid } from "@/components/CaseStudyGrid";
 import { getCaseStudies, toSummary, usedSectors } from "@/lib/case-studies";
+import { MIN_CASE_STUDIES_FOR_FILTER } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Case studies",
@@ -14,16 +15,18 @@ export const metadata: Metadata = {
 
 export default function CaseStudiesPage() {
   const studies = getCaseStudies().map(toSummary);
-  const sectors = usedSectors(studies);
+  // Filtering a handful of films is just friction, so the filter waits until there are enough.
+  const sectors = studies.length >= MIN_CASE_STUDIES_FOR_FILTER ? usedSectors(studies) : [];
 
   return (
     <>
       <PageHeader
         label="The work"
         title="Case studies"
-        intro="Real customers, telling their own stories. Pick a sector, or just press play."
+        intro="Real customers, telling their own stories, for fintech, financial services and B2B tech brands."
+        compact
       />
-      <section className="bg-cream px-6 md:px-12 py-16 md:py-24">
+      <section className="bg-cream px-6 md:px-12 py-12 md:py-16">
         <div className="mx-auto max-w-[1200px]">
           {/* The fallback is the full, unfiltered grid: it's what search engines
               and visitors without JavaScript see. */}

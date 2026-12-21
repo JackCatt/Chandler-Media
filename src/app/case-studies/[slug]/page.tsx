@@ -7,6 +7,7 @@ import CaseStudyCard from "@/components/CaseStudyCard";
 import CTABand from "@/components/CTABand";
 import SectionLabel from "@/components/SectionLabel";
 import ScrollReveal from "@/components/ScrollReveal";
+import Check from "@/components/Check";
 import { getCaseStudies, getCaseStudy, posterFor, toSummary } from "@/lib/case-studies";
 
 export const dynamicParams = false;
@@ -52,7 +53,28 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
   const facts = [
     { label: "Client", value: study.client },
     { label: "Sector", value: study.sectors.join(", ") },
-    ...(study.duration ? [{ label: "Film length", value: study.duration }] : []),
+    ...(study.duration ? [{ label: "Film", value: study.duration }] : []),
+  ];
+
+  const blocks = [
+    { label: "The challenge", text: study.challenge, extra: null },
+    {
+      label: "What we made",
+      text: study.solution,
+      extra: study.deliverables.length ? (
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Deliverables">
+          {study.deliverables.map((d) => (
+            <li
+              key={d}
+              className="rounded-full border border-border-light bg-cream px-3 py-1 text-[13px] font-medium"
+            >
+              {d}
+            </li>
+          ))}
+        </ul>
+      ) : null,
+    },
+    { label: "The result", text: study.result, extra: null },
   ];
 
   return (
@@ -72,13 +94,20 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
               </li>
             </ol>
           </nav>
-          <SectionLabel dark>{study.sectors.join(" · ")}</SectionLabel>
           <h1 className="max-w-[920px] text-[2.5rem] sm:text-[3.2rem] md:text-[4rem] font-bold leading-[1.04] tracking-[-0.035em]">
             {study.title}
           </h1>
           <p className="mt-6 max-w-[640px] text-[17px] md:text-[19px] leading-[1.65] text-muted-dark">
             {study.summary}
           </p>
+          <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[12px] uppercase tracking-[0.14em]">
+            {facts.map((f) => (
+              <div key={f.label} className="flex gap-2">
+                <dt className="text-muted-dark">{f.label}</dt>
+                <dd className="text-text-on-dark">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         <div className="relative mt-14 md:mt-20">
@@ -99,71 +128,59 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
       </section>
 
       <section className="bg-cream px-6 md:px-12 pt-16 pb-20 md:pt-24 md:pb-28">
-        <div className="mx-auto grid max-w-[1200px] gap-14 md:grid-cols-[300px_1fr] md:gap-20">
-          <aside className="md:sticky md:top-28 md:self-start" aria-label="Project details">
-            <div className="rounded-lg border border-border-light bg-white-section p-6">
-              <p className="mb-5 border-b-2 border-foreground pb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-                Call sheet
-              </p>
-              <dl className="space-y-4 text-[15px]">
-                {facts.map((f) => (
-                  <div key={f.label}>
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{f.label}</dt>
-                    <dd className="mt-1 font-medium">{f.value}</dd>
-                  </div>
-                ))}
-                {study.deliverables.length > 0 && (
-                  <div>
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">What we made</dt>
-                    <dd className="mt-2">
-                      <ul className="space-y-1.5">
-                        {study.deliverables.map((d) => (
-                          <li key={d} className="flex items-center gap-2.5">
-                            <span className="h-1 w-3 shrink-0 bg-accent" aria-hidden="true" />
-                            {d}
-                          </li>
-                        ))}
-                      </ul>
-                    </dd>
-                  </div>
-                )}
-              </dl>
+        <div className="mx-auto max-w-[1200px]">
+          <ol className="grid gap-px overflow-hidden rounded-lg border border-border-light bg-border-light md:grid-cols-3">
+            {blocks.map((b, i) => (
+              <li key={b.label} className="bg-white-section p-7 md:p-8">
+                <h2 className="mb-4 font-mono text-[12px] uppercase tracking-[0.16em] text-muted">
+                  <span className="text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
+                  <span aria-hidden="true"> — </span>
+                  {b.label}
+                </h2>
+                <p className="text-[17px] leading-[1.65]">
+                  {b.text ?? <Check note={`${b.label.toLowerCase()}`} />}
+                </p>
+                {b.extra}
+              </li>
+            ))}
+          </ol>
+
+          {(study.quote || study.results.length > 0) && (
+            <div className="mt-16 grid gap-12 md:grid-cols-[1.3fr_1fr] md:gap-16">
+              {study.quote && (
+                <figure className="border-l-2 border-accent pl-6 md:pl-8">
+                  <blockquote className="text-[1.5rem] md:text-[1.9rem] font-semibold leading-[1.25] tracking-[-0.02em]">
+                    &ldquo;{study.quote}&rdquo;
+                  </blockquote>
+                  {study.quoteName && (
+                    <figcaption className="mt-5 text-[15px]">
+                      <span className="font-semibold">{study.quoteName}</span>
+                      {study.quoteRole && <span className="text-muted">, {study.quoteRole}</span>}
+                    </figcaption>
+                  )}
+                </figure>
+              )}
+              {study.results.length > 0 && (
+                <div className={study.quote ? "" : "md:col-span-2"}>
+                  <SectionLabel>Results</SectionLabel>
+                  <ul className="space-y-4">
+                    {study.results.map((r) => (
+                      <li key={r} className="border-b border-border-light pb-4 text-[18px] font-semibold leading-snug">
+                        {r}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
-          </aside>
+          )}
 
-          <div>
-            <article
-              className="story max-w-[680px]"
-              dangerouslySetInnerHTML={{ __html: renderStory(study.body) }}
-            />
-
-            {study.results.length > 0 && (
-              <div className="mt-14 max-w-[680px]">
-                <SectionLabel>Results</SectionLabel>
-                <ul className="grid gap-px overflow-hidden rounded-lg border border-border-light bg-border-light sm:grid-cols-2">
-                  {study.results.map((r) => (
-                    <li key={r} className="bg-white-section p-6 text-[17px] font-semibold leading-snug">
-                      {r}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {study.quote && (
-              <figure className="mt-14 max-w-[760px] border-l-2 border-accent pl-6 md:pl-8">
-                <blockquote className="text-[1.5rem] md:text-[1.9rem] font-semibold leading-[1.25] tracking-[-0.02em]">
-                  &ldquo;{study.quote}&rdquo;
-                </blockquote>
-                {study.quoteName && (
-                  <figcaption className="mt-5 text-[15px]">
-                    <span className="font-semibold">{study.quoteName}</span>
-                    {study.quoteRole && <span className="text-muted">, {study.quoteRole}</span>}
-                  </figcaption>
-                )}
-              </figure>
-            )}
-          </div>
+          {study.body && (
+            <div className="mt-16 max-w-[680px]">
+              <SectionLabel>The full story</SectionLabel>
+              <article className="story" dangerouslySetInnerHTML={{ __html: renderStory(study.body) }} />
+            </div>
+          )}
         </div>
       </section>
 

@@ -31,6 +31,9 @@ export const site = {
   },
 };
 
+/** The sector filter on /case-studies appears once there are this many films. */
+export const MIN_CASE_STUDIES_FOR_FILTER = 6;
+
 export const nav = [
   { href: "/case-studies", label: "Case studies" },
   { href: "/how-it-works", label: "How it works" },

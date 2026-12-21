@@ -67,11 +67,15 @@ export function Grid({
 
       {shown.length ? (
         <ul className="grid gap-x-8 gap-y-16 md:grid-cols-2">
-          {shown.map((s) => (
-            <li key={s.slug}>
-              <CaseStudyCard study={s} dark={false} headingLevel="h2" />
-            </li>
-          ))}
+          {shown.map((s, i) => {
+            // With an odd number of films, the first one runs full width so the grid never has a gap.
+            const feature = i === 0 && shown.length % 2 === 1;
+            return (
+              <li key={s.slug} className={feature ? "md:col-span-2" : ""}>
+                <CaseStudyCard study={s} dark={false} headingLevel="h2" large={feature} />
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <p className="py-16 text-center text-muted">
