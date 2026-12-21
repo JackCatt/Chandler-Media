@@ -46,7 +46,7 @@ export default function Why() {
       <div className="panel bg-[#FBE4E0] px-6 py-16 md:px-12 md:py-24">
         <div className="mx-auto max-w-[1200px]">
           <SectionLabel>Why Chandler</SectionLabel>
-          <h2 className="display mb-12 max-w-[760px] text-[2.75rem] sm:text-[3.5rem] md:mb-16 md:text-[4.75rem]">
+          <h2 className="display mb-12 max-w-[760px] text-[1.7rem] sm:text-[2.15rem] md:mb-16 md:text-[2.95rem]">
             Less hassle. More proof.
           </h2>
           <WhyTabs reasons={list.map(({ title, text, image, draft }) => ({ title, text, image, draft }))} />

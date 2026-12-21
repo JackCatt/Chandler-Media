@@ -42,7 +42,7 @@ export default function Kit() {
         <div className="mb-12 md:mb-16 grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-end md:gap-16">
           <div>
             <SectionLabel scene="02">What you get</SectionLabel>
-            <h2 className="display text-[2.75rem] sm:text-[3.5rem] md:text-[4.25rem]">
+            <h2 className="display text-[1.7rem] sm:text-[2.15rem] md:text-[2.65rem]">
               One interview. Everything your team needs.
             </h2>
           </div>
@@ -89,7 +89,7 @@ export default function Kit() {
 
             {/* pull quotes */}
             <li className="relative col-span-1 flex aspect-square flex-col justify-between overflow-hidden rounded-xl bg-accent-strong p-5 text-cream md:aspect-auto md:col-span-3 md:row-span-2">
-              <span className="display text-[4rem] leading-[0.6]" aria-hidden="true">&ldquo;</span>
+              <span className="display text-[2.5rem] leading-[0.6]" aria-hidden="true">&ldquo;</span>
               <span className="space-y-2" aria-hidden="true">
                 <span className="block h-2.5 w-[90%] rounded bg-cream/80" />
                 <span className="block h-2.5 w-[70%] rounded bg-cream/80" />
@@ -121,7 +121,7 @@ export default function Kit() {
         </ScrollReveal>
 
         <p className="mt-8 flex flex-col gap-2 rounded-xl bg-dark px-6 py-5 text-cream sm:flex-row sm:items-center sm:gap-4">
-          <span className="display text-[1.75rem] text-accent-soft">Plus</span>
+          <span className="display text-[1.1rem] text-accent-soft">Plus</span>
           <span className="text-[16px] leading-[1.6]">
             <strong className="font-semibold">We handle your customer.</strong>{" "}
             <span className="text-muted-dark">

@@ -22,7 +22,7 @@ export default function Marquee() {
     <ul className="flex shrink-0 items-center">
       {items.map((item) => (
         <li key={item} className="flex items-center">
-          <span className="display whitespace-nowrap px-6 md:px-8 text-[2.6rem] md:text-[4rem] text-cream">
+          <span className="display whitespace-nowrap px-6 md:px-8 text-[1.6rem] md:text-[2.5rem] text-cream">
             {item}
           </span>
           <svg width="26" height="26" viewBox="0 0 16 18" className="shrink-0 text-dark" aria-hidden="true">

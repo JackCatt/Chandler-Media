@@ -21,7 +21,7 @@ export default function Work() {
         <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <SectionLabel scene="01">The work</SectionLabel>
-            <h2 className="display text-[2.75rem] sm:text-[3.5rem] md:text-[4.75rem]">
+            <h2 className="display text-[1.7rem] sm:text-[2.15rem] md:text-[2.95rem]">
               Stories we&rsquo;ve told.
             </h2>
           </div>
@@ -48,7 +48,7 @@ export default function Work() {
               href={site.bookingUrl}
               className="group flex min-h-[300px] w-full flex-col justify-between rounded-[20px] border-2 border-dark bg-accent-strong p-5 text-cream shadow-[6px_6px_0_#17161B] transition-[transform,box-shadow] duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[3px_3px_0_#17161B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark md:min-h-[440px] md:rounded-[24px] md:p-7"
             >
-              <span className="display text-[2.6rem] md:text-[3.75rem]">
+              <span className="display text-[1.6rem] md:text-[2.3rem]">
                 Your story
                 <br />
                 next.

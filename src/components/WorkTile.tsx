@@ -73,7 +73,7 @@ export default function WorkTile({
       />
 
       <div className="flex h-full flex-col justify-between gap-10 p-5 md:p-7">
-        <h3 className="display max-w-[16ch] text-[2rem] md:text-[2.6rem]">
+        <h3 className="display max-w-[18ch] text-[1.4rem] md:text-[1.85rem]">
           <Link
             href={`/case-studies/${study.slug}`}
             aria-describedby={`${id}-client`}

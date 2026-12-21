@@ -114,7 +114,7 @@ export default function Nav({ items }: { items: NavItem[] }) {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="display block py-3 text-[2rem] text-foreground border-b border-border-light"
+                className="display block py-3 text-[1.6rem] text-foreground border-b border-border-light"
               >
                 {item.label}
               </Link>

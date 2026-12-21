@@ -55,7 +55,7 @@ export default function WhyTabs({ reasons }: { reasons: Reason[] }) {
               <span className="w-7 shrink-0 font-mono text-[12px] font-semibold text-accent-ink" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="display text-[1.9rem] sm:text-[2.4rem] md:text-[3rem]">
+              <span className="display text-[1.2rem] sm:text-[1.5rem] md:text-[1.85rem]">
                 {reason.title}
                 {reason.draft && <span className="align-middle font-sans text-[13px]">{reason.draft}</span>}
               </span>

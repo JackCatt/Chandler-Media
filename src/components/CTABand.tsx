@@ -23,7 +23,7 @@ export default function CTABand({
           <p className="mb-5 text-[15px] font-semibold text-cream">
             {label}
           </p>
-          <h2 className="display text-[3.25rem] sm:text-[4.5rem] md:text-[5.5rem]">
+          <h2 className="display text-[2rem] sm:text-[2.8rem] md:text-[3.4rem]">
             {title}
           </h2>
         </div>

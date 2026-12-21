@@ -23,7 +23,7 @@ export default function PageHeader({
      <div className={`panel dark-section text-text-on-dark px-6 md:px-12 ${top} ${bottom}`}>
       <div className="mx-auto max-w-[1200px]">
         <SectionLabel dark>{label}</SectionLabel>
-        <h1 className="max-w-[900px] display text-[3.25rem] sm:text-[4.5rem] md:text-[6rem]">
+        <h1 className="max-w-[900px] display text-[2rem] sm:text-[2.8rem] md:text-[3.7rem]">
           {title}
         </h1>
         {intro && (

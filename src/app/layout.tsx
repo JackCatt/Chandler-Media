@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Geist_Mono, Bricolage_Grotesque } from "next/font/google";
+import { Inter, Geist_Mono, Archivo } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { nav, site } from "@/lib/site";
@@ -11,11 +11,11 @@ const inter = Inter({
   display: "swap",
 });
 
-// Display face for headlines: condensed and heavy, like a film poster.
-const display = Bricolage_Grotesque({
+// Display face for headlines: wide, heavy capitals.
+const display = Archivo({
   variable: "--font-display",
   subsets: ["latin"],
-  axes: ["opsz", "wdth"],
+  axes: ["wdth"],
   display: "swap",
 });
 

@@ -11,7 +11,7 @@ export default function Buy() {
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-14 max-w-[720px]">
           <SectionLabel scene="04">Ways to buy</SectionLabel>
-          <h2 className="mb-6 display text-[2.75rem] sm:text-[3.5rem] md:text-[4.25rem]">
+          <h2 className="mb-6 display text-[1.7rem] sm:text-[2.15rem] md:text-[2.65rem]">
             Buy one. Or spread the cost across the year.
           </h2>
           <p className="text-[16px] leading-[1.75] text-muted">
@@ -35,7 +35,7 @@ export default function Buy() {
                   <p className={`mb-1 font-mono text-[11px] uppercase tracking-[0.18em] ${dark ? "text-cream" : "text-accent-ink"}`}>
                     {p.kicker}
                   </p>
-                  <h3 className="display mb-6 text-[2.2rem]">{p.name}</h3>
+                  <h3 className="display mb-6 text-[1.35rem]">{p.name}</h3>
                   {showPrices && (<>
                   <p className="mb-1 flex items-baseline gap-2">
                     <span className="text-[2.6rem] font-bold tracking-[-0.03em] leading-none">

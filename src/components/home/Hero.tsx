@@ -28,7 +28,7 @@ export default function Hero() {
               Case study films for fintech, financial services &amp; B2B tech
             </p>
 
-            <h1 className="display max-w-[1100px] text-[3.4rem] sm:text-[5.25rem] md:text-[7rem] lg:text-[8.5rem]">
+            <h1 className="display max-w-[1100px] text-[2.6rem] sm:text-[3.6rem] md:text-[5rem] lg:text-[6.5rem]">
               Your happiest customer,{" "}
               <span className="whitespace-nowrap text-accent">
                 on camera

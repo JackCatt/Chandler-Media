@@ -39,7 +39,7 @@ export default function Process() {
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-14 max-w-[720px]">
           <SectionLabel scene="03">How it works</SectionLabel>
-          <h2 className="mb-6 display text-[2.75rem] sm:text-[3.5rem] md:text-[4.25rem]">
+          <h2 className="mb-6 display text-[1.7rem] sm:text-[2.15rem] md:text-[2.65rem]">
             We do the awkward bits.
           </h2>
           <p className="text-[16px] leading-[1.75] text-muted">
@@ -52,7 +52,7 @@ export default function Process() {
         <ol className="grid gap-px overflow-hidden rounded-xl border border-border-light bg-border-light sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((s, i) => (
             <ScrollReveal as="li" key={s.title} stagger={i + 1} className="flex flex-col bg-white-section p-5 sm:p-6 md:p-7 transition-colors duration-300 hover:bg-cream">
-              <span className="display mb-3 text-[3.25rem] sm:mb-5 sm:text-[4.5rem] md:text-[5.5rem] text-accent" aria-hidden="true">
+              <span className="display mb-3 text-[2rem] sm:mb-5 sm:text-[2.8rem] md:text-[3.4rem] text-accent" aria-hidden="true">
                 {i + 1}
               </span>
               <h3 className="mb-2 text-[17px] font-semibold leading-snug">{s.title}</h3>

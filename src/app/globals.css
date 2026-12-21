@@ -71,13 +71,14 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Headline face: Bricolage Grotesque, condensed and heavy. */
+/* Headline face: Archivo, extra wide and black, in capitals. */
 .display {
   font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
-  font-variation-settings: "wdth" 75, "opsz" 96;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  line-height: 0.92;
+  font-variation-settings: "wdth" 118;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  text-transform: uppercase;
 }
 
 /* Scrolling banner. Stops on request and for reduced-motion users. */
