@@ -1,45 +1,29 @@
 import { site } from "@/lib/site";
 import Button from "./Button";
 
+/* The closing call to action: centred, with a soft red glow behind it. */
 export default function CTABand({
-  label = "Action",
-  title = "Got a happy customer? Let\u2019s get them on camera.",
-  text = "Book a 15-minute call. We\u2019ll tell you whether their story would make a strong case study, and exactly what it would take.",
+  title = "One closed deal usually pays for it.",
+  text = "Book a 15-minute call. We\u2019ll tell you whether your customer\u2019s story would make a strong case study, and exactly what it would take.",
 }: {
   label?: string;
   title?: string;
   text?: string;
 }) {
   return (
-    <section className="pt-3 md:pt-5">
-     <div className="panel relative bg-accent-strong px-6 md:px-12 py-20 md:py-28 text-cream">
-      {/* Clapperboard stripes */}
+    <section className="relative isolate overflow-hidden border-t border-line px-6 py-28 text-center md:px-12 md:py-36">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-3 bg-[repeating-linear-gradient(-45deg,#17161B_0_14px,transparent_14px_28px)] opacity-90"
+        className="pointer-events-none absolute left-1/2 top-[40%] -z-10 h-[400px] w-[800px] max-w-[160vw] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(ellipse,rgba(245,27,26,0.16),transparent_65%)]"
         aria-hidden="true"
       />
-      <div className="relative mx-auto grid max-w-[1200px] gap-10 md:grid-cols-[1.4fr_1fr] md:items-end">
-        <div>
-          <p className="mb-5 text-[15px] font-semibold text-cream">
-            {label}
-          </p>
-          <h2 className="display text-[2rem] sm:text-[2.8rem] md:text-[3.4rem]">
-            {title}
-          </h2>
-        </div>
-        <div>
-          <p className="mb-7 text-[17px] leading-[1.65] text-cream">{text}</p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Button href={site.bookingUrl} variant="cream">
-              Book a 15-minute call
-            </Button>
-            <a href={`mailto:${site.email}`} className="text-[15px] font-medium underline underline-offset-4 decoration-cream/50 hover:decoration-cream">
-              Or email us
-            </a>
-          </div>
-        </div>
+      <h2 className="display mx-auto max-w-[820px] text-[2.5rem] sm:text-[3.25rem] md:text-[3.75rem]">{title}</h2>
+      <p className="mx-auto mb-9 mt-6 max-w-[560px] text-[17px] leading-[1.65] text-muted md:text-[19px]">{text}</p>
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <Button href={site.bookingUrl}>Book a 15-minute call →</Button>
+        <Button href={`mailto:${site.email}`} variant="ghost">
+          Email us
+        </Button>
       </div>
-     </div>
     </section>
   );
 }

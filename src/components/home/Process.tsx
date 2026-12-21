@@ -35,40 +35,32 @@ const steps = [
 
 export default function Process() {
   return (
-    <section className="bg-white-section px-6 md:px-12 py-20 md:py-28">
+    <section className="border-b border-line px-6 py-24 md:px-12 md:py-32">
       <div className="mx-auto max-w-[1200px]">
-        <div className="mb-14 max-w-[720px]">
+        <div className="mb-14 max-w-[760px]">
           <SectionLabel scene="03">How it works</SectionLabel>
-          <h2 className="mb-6 display text-[1.7rem] sm:text-[2.15rem] md:text-[2.65rem]">
-            We do the awkward bits.
+          <h2 className="display text-[2.25rem] sm:text-[2.75rem] md:text-[3rem]">
+            A clear process. <span className="text-dim">Built around your customer&rsquo;s diary, not ours.</span>
           </h2>
-          <p className="text-[16px] leading-[1.75] text-muted">
+          <p className="mt-6 max-w-[600px] text-[17px] leading-[1.65] text-muted">
             Chasing customers, booking diaries, wrangling approvals. That&rsquo;s usually why case
             studies stall. It&rsquo;s our job, not yours.{" "}
             <Draft note="time estimate">All in, expect to spend under two hours on each one.</Draft>
           </p>
         </div>
 
-        <ol className="grid gap-px overflow-hidden rounded-xl border border-border-light bg-border-light sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((s, i) => (
-            <ScrollReveal as="li" key={s.title} stagger={i + 1} className="flex flex-col bg-white-section p-5 sm:p-6 md:p-7 transition-colors duration-300 hover:bg-cream">
-              <span className="display mb-3 text-[2rem] sm:mb-5 sm:text-[2.8rem] md:text-[3.4rem] text-accent" aria-hidden="true">
-                {i + 1}
-              </span>
-              <h3 className="mb-2 text-[17px] font-semibold leading-snug">{s.title}</h3>
-              <p className="mb-6 text-[14px] leading-[1.7] text-muted">{s.desc}</p>
+            <ScrollReveal as="li" key={s.title} stagger={i + 1} className="flex flex-col bg-surface p-6 md:p-7">
+              <span className="mono-label">Step {String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mb-2 mt-5 text-[16px] font-medium tracking-[-0.01em]">{s.title}</h3>
+              <p className="text-[14px] leading-[1.65] text-muted">{s.desc}</p>
               {showDrafts && (
-              <p className="mt-auto inline-flex items-center gap-2 self-start rounded-full border border-border-light bg-white-section px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                  <circle cx="6" cy="6" r="5" stroke="currentColor" strokeWidth="1.2" />
-                  <path d="M6 3v3l2 1.5" stroke="currentColor" strokeWidth="1.2" />
-                </svg>
-                <span>
+                <p className="mono-label mt-auto pt-6 text-[11px]">
                   <span className="sr-only">Your time: </span>
-                  <span aria-hidden="true" className="text-muted">You: </span>
-                  {s.time}
-                </span>
-              </p>
+                  <span aria-hidden="true">You: </span>
+                  <span className="text-text">{s.time}</span>
+                </p>
               )}
             </ScrollReveal>
           ))}
@@ -79,7 +71,7 @@ export default function Process() {
             <Draft note="turnaround">Typically three to four weeks from filming to delivery.</Draft>
           </p>
           {isLive("/how-it-works") && (
-            <Link href="/how-it-works" className="font-medium text-accent-ink hover:underline underline-offset-4">
+            <Link href="/how-it-works" className="border-b border-line-strong pb-1 text-text hover:border-text">
               The full process →
             </Link>
           )}

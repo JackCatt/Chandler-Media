@@ -1,39 +1,29 @@
 import SectionLabel from "./SectionLabel";
 
-/* The dark header at the top of every inner page. */
+/* The header at the top of every inner page: a faint grid, a label and a headline. */
 export default function PageHeader({
   label,
   title,
   intro,
   children,
-  extraBottom = false,
   compact = false,
 }: {
   label: React.ReactNode;
   title: React.ReactNode;
   intro?: React.ReactNode;
   children?: React.ReactNode;
-  extraBottom?: boolean;
   compact?: boolean;
 }) {
-  const bottom = extraBottom ? "pb-0" : compact ? "pb-12 md:pb-16" : "pb-16 md:pb-24";
-  const top = compact ? "pt-14 md:pt-20" : "pt-20 md:pt-28";
   return (
-    <section className="pt-[84px]">
-     <div className={`panel dark-section text-text-on-dark px-6 md:px-12 ${top} ${bottom}`}>
+    <section className={`grid-bg px-6 md:px-12 ${compact ? "pt-32 pb-12 md:pt-40 md:pb-16" : "pt-36 pb-16 md:pt-48 md:pb-24"}`}>
       <div className="mx-auto max-w-[1200px]">
-        <SectionLabel dark>{label}</SectionLabel>
-        <h1 className="max-w-[900px] display text-[2rem] sm:text-[2.8rem] md:text-[3.7rem]">
-          {title}
-        </h1>
+        <SectionLabel>{label}</SectionLabel>
+        <h1 className="display max-w-[900px] text-[2.75rem] sm:text-[3.5rem] md:text-[4.5rem]">{title}</h1>
         {intro && (
-          <p className="mt-6 max-w-[620px] text-[17px] md:text-[19px] leading-[1.65] text-muted-dark">
-            {intro}
-          </p>
+          <p className="mt-6 max-w-[600px] text-[17px] leading-[1.65] text-muted md:text-[19px]">{intro}</p>
         )}
         {children}
       </div>
-     </div>
     </section>
   );
 }

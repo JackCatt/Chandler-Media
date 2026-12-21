@@ -1,57 +1,59 @@
 @import "tailwindcss";
 
 /*
-  Chandler Media brand tokens.
-  The core palette is unchanged from the previous site. Three accent shades were
-  added so that small red text and buttons pass WCAG AA contrast:
-    --accent        #F51B1A  brand vermillion: rules, dots, large shapes
-    --accent-strong #D91816  button and band backgrounds (white text 5.1:1)
-    --accent-ink    #C41412  small red text on cream/white (5.5:1)
-    --accent-soft   #FF5A4E  small red text on dark (5.8:1)
-  --muted was darkened from #7A7872 (4.0:1 on cream) to #66645F (5.4:1).
+  Chandler Media design tokens: dark, precise, restrained.
+  The brand vermillion is used sparingly: a dot, a number, a glow.
+    --bg        page background (near-black)
+    --surface   cards and raised areas
+    --surface-2 the top of a card gradient
+    --line      hairline borders; --line-strong for outlines and buttons
+    --text      primary text; --muted secondary text (5.7:1);
+    --dim       the grey second line of headlines (large text only, 3.7:1)
+    --accent-soft  small red text on dark (5.8:1)
+    --cream     primary buttons
 */
 :root {
-  --dark: #17161B;
-  --dark-raised: #201F25;
-  --text-on-dark: #F5F4F0;
-  --cream: #F5F4F0;
-  --white: #F9F9F8;
-  --foreground: #17161B;
+  --bg: #0B0B0D;
+  --surface: #121215;
+  --surface-2: #18181C;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --text: #EDEDEF;
+  --muted: #8B8B94;
+  --dim: #6E6E77;
   --accent: #F51B1A;
-  --accent-strong: #D91816;
-  --accent-hover: #B81412;
-  --accent-ink: #C41412;
   --accent-soft: #FF5A4E;
-  --muted: #66645F;
-  --muted-dark: rgba(245, 244, 240, 0.66);
-  --border-light: #E5E3DD;
-  --border-dark: rgba(245, 244, 240, 0.1);
+  --cream: #F5F4F0;
+  --dark: #17161B;
 }
 
 @theme inline {
-  --color-dark: var(--dark);
-  --color-dark-raised: var(--dark-raised);
-  --color-text-on-dark: var(--text-on-dark);
-  --color-cream: var(--cream);
-  --color-white-section: var(--white);
-  --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
-  --color-accent-strong: var(--accent-strong);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-ink: var(--accent-ink);
-  --color-accent-soft: var(--accent-soft);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
   --color-muted: var(--muted);
-  --color-muted-dark: var(--muted-dark);
-  --color-border-light: var(--border-light);
-  --color-border-dark: var(--border-dark);
-  --font-sans: var(--font-inter);
+  --color-dim: var(--dim);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-cream: var(--cream);
+  --color-dark: var(--dark);
+  --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  color-scheme: dark;
+}
+
 body {
-  background: var(--cream);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -65,47 +67,84 @@ body {
   color: #fff;
 }
 
-/* Dark sections get a fine film grain instead of a flat fill. */
-.dark-section {
-  background-color: var(--dark);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Headline face: Archivo, extra wide and black, in capitals. */
+/* Headlines: Geist, medium-heavy, tightly tracked, sentence case.
+   A <span class="text-dim"> inside gives the grey second line. */
 .display {
-  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
-  font-variation-settings: "wdth" 118;
-  font-weight: 900;
-  letter-spacing: -0.025em;
-  line-height: 0.95;
-  text-transform: uppercase;
+  font-family: var(--font-geist), system-ui, sans-serif;
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 
-/* Scrolling banner. Stops on request and for reduced-motion users. */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* Small technical labels: CLIENT · SECTOR, STEP 01. */
+.mono-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
-.marquee-track {
-  animation: marquee 40s linear infinite;
+
+/* A faint grid behind page headers, fading out from the top. */
+.grid-bg {
+  position: relative;
+  isolation: isolate;
 }
-.marquee-track[data-paused="true"] {
-  animation-play-state: paused;
+.grid-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* The soft vermillion glow under the showreel and behind the closing call to action. */
+.glow-under {
+  position: relative;
+  isolation: isolate;
+}
+.glow-under::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 10%;
+  right: 10%;
+  bottom: -60px;
+  height: 240px;
+  background: radial-gradient(ellipse at center, rgba(245, 27, 26, 0.26), transparent 70%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+/* The glowing red dot. */
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
 }
 
 /* Scroll reveal. Content is only hidden once JavaScript has loaded (the "js"
    class is set in the layout), so it never disappears if scripts fail. */
 .js .fade-in-up {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(16px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 .js .fade-in-up.visible {
   opacity: 1;
   transform: translateY(0);
 }
-
 .stagger-1 { transition-delay: 0.05s; }
 .stagger-2 { transition-delay: 0.1s; }
 .stagger-3 { transition-delay: 0.15s; }
@@ -113,12 +152,11 @@ body {
 .stagger-5 { transition-delay: 0.25s; }
 .stagger-6 { transition-delay: 0.3s; }
 
-/* The blinking "REC" dot. */
+/* The blinking "REC" dot on the video frame. */
 @keyframes rec-blink {
   0%, 55% { opacity: 1; }
   60%, 100% { opacity: 0.2; }
 }
-
 .rec-dot {
   animation: rec-blink 1.6s steps(1, end) infinite;
 }
@@ -129,8 +167,7 @@ body {
     transform: none;
     transition: none;
   }
-  .rec-dot,
-  .marquee-track {
+  .rec-dot {
     animation: none;
   }
   *,
@@ -141,7 +178,7 @@ body {
 }
 
 /* Draft markers: anything that still needs confirming. Search the code for
-   <Check to find them all. */
+   <Check to find them all. Hidden on the live site. */
 .check-tag {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.7em;
@@ -154,13 +191,14 @@ body {
   vertical-align: 0.15em;
   white-space: nowrap;
   margin-left: 0.4em;
+  text-transform: none;
 }
 
 /* Written case study text (rendered from Markdown). */
 .story {
   font-size: 17px;
   line-height: 1.8;
-  color: var(--foreground);
+  color: var(--muted);
 }
 .story > * + * {
   margin-top: 1.1em;
@@ -168,9 +206,10 @@ body {
 .story h2 {
   margin-top: 2.4em;
   font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 560;
+  letter-spacing: -0.03em;
   line-height: 1.2;
+  color: var(--text);
 }
 .story h2:first-child {
   margin-top: 0;
@@ -178,15 +217,12 @@ body {
 .story h3 {
   margin-top: 2em;
   font-size: 1.2rem;
-  font-weight: 600;
+  font-weight: 560;
+  color: var(--text);
 }
 .story h2 + *,
 .story h3 + * {
   margin-top: 0.6em;
-}
-.story p,
-.story li {
-  color: #3d3c39;
 }
 .story ul {
   list-style: none;
@@ -201,8 +237,8 @@ body {
   position: absolute;
   left: 0;
   top: 0.85em;
-  width: 0.75em;
-  height: 2px;
+  width: 0.6em;
+  height: 1px;
   background: var(--accent);
 }
 .story ol {
@@ -210,49 +246,20 @@ body {
   padding-left: 1.3em;
 }
 .story a {
-  color: var(--accent-ink);
+  color: var(--text);
   text-decoration: underline;
+  text-decoration-color: var(--line-strong);
   text-underline-offset: 3px;
 }
 .story strong {
   font-weight: 600;
-  color: var(--foreground);
+  color: var(--text);
 }
 .story blockquote {
-  border-left: 2px solid var(--accent);
+  border-left: 1px solid var(--accent);
   padding-left: 1.2em;
   font-size: 1.25em;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--foreground);
-}
-
-/* Rounded inset panels sitting on the cream page, like frames on a desk. */
-.panel {
-  margin-inline: 0.75rem;
-  border-radius: 20px;
-  overflow: hidden;
-}
-@media (min-width: 768px) {
-  .panel {
-    margin-inline: 1.25rem;
-    border-radius: 28px;
-  }
-}
-
-/* Slow cinematic push-in, used on stills until a real loop is supplied. */
-@keyframes kenburns {
-  from { transform: scale(1.02) translate(0, 0); }
-  to { transform: scale(1.14) translate(-1.5%, -1%); }
-}
-.kenburns {
-  animation: kenburns 22s ease-in-out infinite alternate;
-}
-.kenburns[data-paused="true"] {
-  animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-  .kenburns {
-    animation: none;
-  }
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text);
 }

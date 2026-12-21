@@ -26,7 +26,7 @@ export default function CaseStudiesPage() {
         intro="Real customers, telling their own stories, for fintech, financial services and B2B tech brands."
         compact
       />
-      <section className="bg-cream px-6 md:px-12 py-12 md:py-16">
+      <section className="border-t border-line px-6 md:px-12 py-14 md:py-20">
         <div className="mx-auto max-w-[1200px]">
           {/* The fallback is the full, unfiltered grid: it's what search engines
               and visitors without JavaScript see. */}
@@ -36,7 +36,6 @@ export default function CaseStudiesPage() {
         </div>
       </section>
       <CTABand
-        label="Your story next"
         title="Your customers have stories like these."
         text="Book a 15-minute call and we'll help you work out which one to tell first."
       />

@@ -39,10 +39,10 @@ export function Grid({
         href={href}
         scroll={false}
         aria-current={current ? "page" : undefined}
-        className={`inline-flex items-center rounded-full border px-4 py-2 text-[14px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+        className={`inline-flex h-9 items-center rounded-lg border px-3.5 text-[13px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream ${
           current
-            ? "border-foreground bg-foreground text-cream"
-            : "border-border-light bg-white-section text-foreground hover:border-foreground/40"
+            ? "border-cream bg-cream text-bg"
+            : "border-line-strong text-muted hover:text-text hover:border-white/30"
         }`}
       >
         {label}
@@ -58,7 +58,7 @@ export function Grid({
             {chip("All", "/case-studies", active === null)}
             {sectors.map((s) => chip(s, `/case-studies?sector=${sectorSlug(s)}`, active === s))}
           </ul>
-          <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted" aria-live="polite">
+          <p className="mono-label" aria-live="polite">
             {shown.length} {shown.length === 1 ? "film" : "films"}
             {active ? ` in ${active}` : ""}
           </p>
@@ -66,13 +66,13 @@ export function Grid({
       )}
 
       {shown.length ? (
-        <ul className="grid gap-x-8 gap-y-16 md:grid-cols-2">
+        <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2">
           {shown.map((s, i) => {
             // With an odd number of films, the first one runs full width so the grid never has a gap.
             const feature = i === 0 && shown.length % 2 === 1;
             return (
               <li key={s.slug} className={feature ? "md:col-span-2" : ""}>
-                <CaseStudyCard study={s} dark={false} headingLevel="h2" large={feature} />
+                <CaseStudyCard study={s} headingLevel="h2" large={feature} />
               </li>
             );
           })}
@@ -80,7 +80,7 @@ export function Grid({
       ) : (
         <p className="py-16 text-center text-muted">
           Nothing in this sector yet.{" "}
-          <Link href="/case-studies" scroll={false} className="text-accent-ink underline underline-offset-4">
+          <Link href="/case-studies" scroll={false} className="text-text underline underline-offset-4">
             See all case studies
           </Link>
           .

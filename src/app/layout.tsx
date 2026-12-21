@@ -1,21 +1,14 @@
 import type { Metadata } from "next";
-import { Inter, Geist_Mono, Archivo } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { nav, site } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+// One family for everything: Geist for text and headlines, Geist Mono for labels.
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-  display: "swap",
-});
-
-// Display face for headlines: wide, heavy capitals.
-const display = Archivo({
-  variable: "--font-display",
-  subsets: ["latin"],
-  axes: ["wdth"],
   display: "swap",
 });
 
@@ -47,7 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
-      className={`${inter.variable} ${geistMono.variable} ${display.variable} antialiased`}
+      className={`${geist.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <head>

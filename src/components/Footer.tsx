@@ -9,7 +9,7 @@ const allColumns = [
     links: [
       { href: "/case-studies", label: "Case studies" },
       { href: "/how-it-works", label: "How it works" },
-      { href: "/pricing", label: "Pricing" },
+      { href: "/programmes", label: "Programmes" },
     ],
   },
   {
@@ -29,7 +29,7 @@ const columns = allColumns
 
 export default function Footer() {
   return (
-    <footer className="panel dark-section mt-3 mb-3 md:mt-5 md:mb-5 text-text-on-dark px-6 md:px-12 pt-16 pb-10 md:pt-20">
+    <footer className="border-t border-line px-6 md:px-12 pt-16 pb-10 md:pt-20">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(var(--cols),1fr)_1.2fr] md:gap-10" style={{ "--cols": columns.length } as React.CSSProperties}>
           <div>
@@ -40,12 +40,12 @@ export default function Footer() {
               height={28}
               className="mb-4 h-5 w-auto"
             />
-            <p className="max-w-xs text-[14px] leading-[1.7] text-muted-dark">{site.tagline}</p>
+            <p className="max-w-xs text-[14px] leading-[1.7] text-muted">{site.tagline}</p>
           </div>
 
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-dark">
+              <p className="mono-label mb-4">
                 {col.title}
               </p>
               <ul className="space-y-2.5">
@@ -53,7 +53,7 @@ export default function Footer() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="text-[14px] text-text-on-dark/80 hover:text-text-on-dark transition-colors duration-200"
+                      className="text-[14px] text-muted hover:text-text transition-colors duration-200"
                     >
                       {l.label}
                     </Link>
@@ -64,12 +64,12 @@ export default function Footer() {
           ))}
 
           <div>
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-dark">
+            <p className="mono-label mb-4">
               Say hello
             </p>
             <a
               href={`mailto:${site.email}`}
-              className="mb-2.5 block text-[14px] text-text-on-dark/80 hover:text-text-on-dark transition-colors duration-200"
+              className="mb-2.5 block text-[14px] text-muted hover:text-text transition-colors duration-200"
             >
               {site.email}
             </a>
@@ -77,21 +77,21 @@ export default function Footer() {
               href={site.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[14px] text-text-on-dark/80 hover:text-text-on-dark transition-colors duration-200"
+              className="text-[14px] text-muted hover:text-text transition-colors duration-200"
             >
               LinkedIn<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-border-dark pt-6 text-[12px] text-muted-dark md:flex-row md:items-center md:justify-between">
+        <div className="mt-16 flex flex-col gap-3 border-t border-line pt-6 text-[12px] text-muted md:flex-row md:items-center md:justify-between">
           <p>
             &copy; {new Date().getFullYear()} Chandler Media Ltd. Registered in England and Wales
             {site.companyNumber ? `, no. ${site.companyNumber}` : <Check note="company number" />}
             .
           </p>
           {isLive("/privacy") && (
-            <Link href="/privacy" className="hover:text-text-on-dark transition-colors duration-200">
+            <Link href="/privacy" className="hover:text-text transition-colors duration-200">
               Privacy
             </Link>
           )}

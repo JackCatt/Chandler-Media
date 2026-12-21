@@ -1,99 +1,50 @@
-import Link from "next/link";
-import { formatPrice, plans, showPrices, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import Button from "../Button";
-import HeroVideo from "../HeroVideo";
 import VideoPlayer from "../VideoPlayer";
-import Check from "../Check";
 
 export default function Hero() {
-  const from = Math.min(...plans.map((p) => p.price));
   return (
-    <>
-      <section className="pt-[84px]">
-        <div className="panel dark-section relative isolate flex min-h-[calc(100svh-96px)] flex-col justify-end text-text-on-dark md:min-h-[min(calc(100svh-104px),900px)]">
-          <HeroVideo src={site.heroLoop || undefined} poster={site.heroPoster} />
-          <div
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(23,22,27,0.92)_0%,rgba(23,22,27,0.55)_45%,rgba(23,22,27,0.25)_100%)]"
-            aria-hidden="true"
-          />
-          {!site.heroLoop && (
-            <p className="absolute left-4 top-5 z-10 md:left-6 md:top-7">
-              <Check note="hero clip" />
-            </p>
-          )}
+    <section className="grid-bg px-6 pb-16 pt-36 md:px-12 md:pb-20 md:pt-44">
+      <div className="mx-auto max-w-[1200px]">
+        <p className="mono-label inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-white/[0.02] py-1.5 pl-2.5 pr-3.5">
+          <span className="live-dot" aria-hidden="true" />
+          Case study films
+          <span className="hidden sm:inline">
+            <span aria-hidden="true">· </span>Fintech, financial services &amp; B2B tech
+          </span>
+        </p>
 
-          <div className="relative px-6 pb-10 pt-32 md:px-12 md:pb-14">
-            <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border-2 border-cream/80 bg-dark/40 px-3.5 py-1.5 text-[13px] font-semibold backdrop-blur-sm md:text-[14px]">
-              <span className="rec-dot inline-block h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-              Case study films for fintech, financial services &amp; B2B tech
-            </p>
+        <h1 className="display mt-7 max-w-[960px] text-[2.75rem] sm:text-[4rem] md:text-[5.25rem]">
+          Your happiest customer, on camera.{" "}
+          <span className="text-dim">Proof your buyers actually believe.</span>
+        </h1>
 
-            <h1 className="display max-w-[1100px] text-[2.6rem] sm:text-[3.6rem] md:text-[5rem] lg:text-[6.5rem]">
-              Your happiest customer,{" "}
-              <span className="whitespace-nowrap text-accent">
-                on camera
-                <span
-                  className="rec-dot ml-[0.08em] inline-block h-[0.16em] w-[0.16em] rounded-full bg-accent align-[0.62em]"
-                  aria-hidden="true"
-                />
-              </span>
-            </h1>
-            <p className="mt-5 text-[16px] italic text-cream/85 md:text-[18px]">
-              (They&rsquo;ll enjoy it more than they expect. We make sure of that.)
-            </p>
+        <p className="mt-7 max-w-[560px] text-[17px] leading-[1.65] text-muted md:text-[19px]">
+          We turn one customer interview into a hero film and a full kit of sales and marketing
+          assets. We handle your customer from first brief to final sign-off.
+        </p>
 
-            <div className="mt-9 flex flex-wrap gap-4">
-              <Button href={site.bookingUrl} onDark>
-                Book a 15-minute call
-              </Button>
-              <Button href="/case-studies" variant="cream" onDark>
-                See the work
-              </Button>
-            </div>
-          </div>
+        <div className="mt-9 flex flex-wrap items-center gap-3">
+          <Button href={site.bookingUrl}>Book a 15-minute call →</Button>
+          <Button href="/case-studies" variant="ghost">
+            See the work
+          </Button>
         </div>
-      </section>
 
-      <section id="showreel" className="px-6 pb-16 pt-16 md:px-12 md:pb-24 md:pt-24">
-        <div className="mx-auto max-w-[1200px]">
-          <div className="mb-12 grid gap-8 md:mb-16 md:grid-cols-[1.5fr_1fr] md:items-end md:gap-16">
-            <p className="text-[1.6rem] font-semibold leading-[1.25] tracking-[-0.02em] md:text-[2.25rem]">
-              We turn one customer interview into a case study film and a full kit of assets for your
-              marketing and sales teams.
-            </p>
-            <div>
-              <p className="text-[17px] leading-[1.65] text-muted">
-                We look after your customer, too: briefing, scheduling and sign-off. You make one
-                introduction.
-              </p>
-              {showPrices && (
-                <p className="mt-4 inline-block rounded-full border-2 border-dark px-3 py-1 text-[13px] font-semibold">
-                  From {formatPrice(from)} per case study + VAT
-                  <Check note="prices" />
-                </p>
-              )}
-            </div>
-          </div>
-
+        <div className="glow-under mt-16 md:mt-20">
           <VideoPlayer
             youtubeId={site.showreel.youtubeId}
             start={site.showreel.start}
             title="Chandler Media showreel"
             poster={site.showreel.poster}
-            viewfinder
-            label="Showreel"
+            loop={site.heroLoop || undefined}
+            preload
+            cta="Watch the showreel"
+            meta="Lightspeed · Maven · Company Watch"
+            aspect="aspect-video md:aspect-[2/1]"
           />
-          <p className="flex justify-between pt-4 text-[14px] font-semibold">
-            <span>Our showreel</span>
-            <Link
-              href="/case-studies"
-              className="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-ink"
-            >
-              All case studies →
-            </Link>
-          </p>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

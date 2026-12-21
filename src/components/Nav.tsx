@@ -41,20 +41,20 @@ export default function Nav({ items }: { items: NavItem[] }) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
         solid
-          ? "bg-cream/90 backdrop-blur-md shadow-[0_1px_0_0_rgba(23,22,27,0.08)]"
-          : "bg-cream"
+          ? "bg-bg/80 backdrop-blur-xl border-b border-line"
+          : "bg-transparent border-b border-transparent"
       }`}
     >
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-cream focus:px-4 focus:py-2 focus:text-foreground"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-cream focus:px-4 focus:py-2 focus:text-bg"
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-[72px] max-w-[1296px] items-center justify-between px-6 md:px-12">
+      <div className="mx-auto flex h-[68px] max-w-[1296px] items-center justify-between px-6 md:px-12">
         <Link href="/" className="hover:opacity-80 transition-opacity duration-200">
           <Image
-            src="/logo-dark.png"
+            src="/logo-white.png"
             alt="Chandler Media home"
             width={180}
             height={28}
@@ -63,7 +63,7 @@ export default function Nav({ items }: { items: NavItem[] }) {
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden md:flex items-center gap-8">
+        <nav aria-label="Main" className="hidden md:flex flex-1 items-center justify-end gap-8">
           <ul className="flex items-center gap-7">
             {items.map((item) => {
               const current = pathname.startsWith(item.href);
@@ -73,7 +73,7 @@ export default function Nav({ items }: { items: NavItem[] }) {
                     href={item.href}
                     aria-current={current ? "page" : undefined}
                     className={`text-[14px] font-medium transition-colors duration-200 ${
-                      current ? "text-foreground underline decoration-accent decoration-2 underline-offset-[6px]" : "text-foreground/70 hover:text-foreground"
+                      current ? "text-text" : "text-muted hover:text-text"
                     }`}
                   >
                     {item.label}
@@ -87,7 +87,7 @@ export default function Nav({ items }: { items: NavItem[] }) {
 
         <button
           type="button"
-          className="md:hidden -mr-2 p-2 text-foreground"
+          className="md:hidden -mr-2 p-2 text-text"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((o) => !o)}
@@ -107,14 +107,14 @@ export default function Nav({ items }: { items: NavItem[] }) {
         id="mobile-menu"
         aria-label="Main"
         hidden={!open}
-        className="md:hidden border-t border-border-light px-6 pb-8 pt-4"
+        className="md:hidden border-t border-line bg-bg px-6 pb-8 pt-4"
       >
         <ul className="mb-6">
           {items.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="display block py-3 text-[1.6rem] text-foreground border-b border-border-light"
+                className="block py-4 text-[1.25rem] font-medium tracking-[-0.02em] text-text border-b border-line"
               >
                 {item.label}
               </Link>
@@ -128,8 +128,8 @@ export default function Nav({ items }: { items: NavItem[] }) {
 }
 
 function NavCta({ full = false }: { full?: boolean }) {
-  const cls = `inline-flex items-center justify-center rounded-full border-2 border-dark px-5 py-2 text-[13px] font-semibold text-white bg-accent-strong shadow-[3px_3px_0_#17161B] hover:bg-accent-hover hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#17161B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark transition-[background-color,transform,box-shadow] duration-150 ${
-    full ? "w-full py-3.5 text-[15px]" : ""
+  const cls = `inline-flex items-center justify-center rounded-lg bg-cream px-3.5 h-9 text-[13px] font-medium text-bg hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream transition-colors duration-200 ${
+    full ? "w-full h-12 text-[15px]" : ""
   }`;
   return /^(https?:|mailto:)/.test(site.bookingUrl) ? (
     <a href={site.bookingUrl} className={cls}>

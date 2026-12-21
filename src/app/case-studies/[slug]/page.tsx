@@ -67,7 +67,7 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
           {study.deliverables.map((d) => (
             <li
               key={d}
-              className="rounded-full border border-border-light bg-cream px-3 py-1 text-[13px] font-medium"
+              className="rounded-md border border-line-strong px-2.5 py-1 text-[13px] text-muted"
             >
               {d}
             </li>
@@ -80,67 +80,59 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
 
   return (
     <>
-      <section className="pt-[84px]">
-       <div className="panel dark-section text-text-on-dark pt-14 pb-3 md:pt-20 md:pb-6">
-        <div className="mx-auto max-w-[1296px] px-6 md:px-12">
+      <section className="grid-bg px-6 pb-16 pt-32 md:px-12 md:pb-20 md:pt-40">
+        <div className="mx-auto max-w-[1200px]">
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-dark">
+            <ol className="mono-label flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/case-studies" className="hover:text-text-on-dark transition-colors duration-200">
+                <Link href="/case-studies" className="transition-colors duration-200 hover:text-text">
                   Case studies
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-text-on-dark">
+              <li aria-current="page" className="text-text">
                 {study.client}
               </li>
             </ol>
           </nav>
-          <h1 className="max-w-[920px] display text-[2rem] sm:text-[2.8rem] md:text-[3.7rem]">
-            {study.title}
-          </h1>
-          <p className="mt-6 max-w-[640px] text-[17px] md:text-[19px] leading-[1.65] text-muted-dark">
-            {study.summary}
-          </p>
-          <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[12px] uppercase tracking-[0.14em]">
+          <h1 className="display max-w-[900px] text-[2.5rem] sm:text-[3.25rem] md:text-[4rem]">{study.title}</h1>
+          <p className="mt-6 max-w-[640px] text-[17px] leading-[1.65] text-muted md:text-[19px]">{study.summary}</p>
+          <dl className="mt-10 flex max-w-[720px] flex-wrap gap-px overflow-hidden rounded-xl border border-line bg-line">
             {facts.map((f) => (
-              <div key={f.label} className="flex gap-2">
-                <dt className="text-muted-dark">{f.label}</dt>
-                <dd className="text-text-on-dark">{f.value}</dd>
+              <div key={f.label} className="min-w-[140px] flex-1 bg-surface px-5 py-4">
+                <dt className="mono-label">{f.label}</dt>
+                <dd className="mt-1.5 text-[15px]">{f.value}</dd>
               </div>
             ))}
           </dl>
-        </div>
 
-        <div className="mt-12 md:mt-16">
-          <div className="mx-auto max-w-[1296px] px-3 md:px-6">
+          <div className="glow-under mt-14 md:mt-16">
             <VideoPlayer
               youtubeId={study.youtubeId}
               start={study.youtubeStart}
               title={`${study.client}: ${study.title}`}
               poster={posterFor(study)}
               preload
-              viewfinder
-              label={study.client}
+              cta="Watch the film"
+              meta={study.duration ? `${study.client} · ${study.duration}` : study.client}
             />
           </div>
         </div>
-       </div>
       </section>
 
-      <section className="bg-cream px-6 md:px-12 pt-16 pb-20 md:pt-24 md:pb-28">
+      <section className="border-t border-line px-6 py-20 md:px-12 md:py-28">
         <div className="mx-auto max-w-[1200px]">
           {blocks.length > 0 && (
           <ol
-            className={`grid gap-px overflow-hidden rounded-lg border border-border-light bg-border-light ${
+            className={`grid gap-px overflow-hidden rounded-[14px] border border-line bg-line ${
               ["", "max-w-[760px]", "md:grid-cols-2", "md:grid-cols-3"][blocks.length]
             }`}
           >
             {blocks.map((b, i) => (
-              <li key={b.label} className="bg-white-section p-7 md:p-8">
-                <h2 className="mb-4 font-mono text-[12px] uppercase tracking-[0.16em] text-muted">
-                  <span className="text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
-                  <span aria-hidden="true"> — </span>
+              <li key={b.label} className="bg-surface p-7 md:p-8">
+                <h2 className="mono-label mb-4">
+                  <span className="text-accent-soft">{String(i + 1).padStart(2, "0")}</span>
+                  <span aria-hidden="true"> · </span>
                   {b.label}
                 </h2>
                 <p className="text-[17px] leading-[1.65]">
@@ -155,13 +147,13 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
           {(study.quote || study.results.length > 0) && (
             <div className="mt-16 grid gap-12 md:grid-cols-[1.3fr_1fr] md:gap-16">
               {study.quote && (
-                <figure className="border-l-2 border-accent pl-6 md:pl-8">
-                  <blockquote className="text-[1.5rem] md:text-[1.9rem] font-semibold leading-[1.25] tracking-[-0.02em]">
+                <figure className="border-l border-accent pl-6 md:pl-8">
+                  <blockquote className="display text-[1.5rem] md:text-[1.9rem]">
                     &ldquo;{study.quote}&rdquo;
                   </blockquote>
                   {study.quoteName && (
                     <figcaption className="mt-5 text-[15px]">
-                      <span className="font-semibold">{study.quoteName}</span>
+                      <span className="font-medium">{study.quoteName}</span>
                       {study.quoteRole && <span className="text-muted">, {study.quoteRole}</span>}
                     </figcaption>
                   )}
@@ -172,7 +164,7 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
                   <SectionLabel>Results</SectionLabel>
                   <ul className="space-y-4">
                     {study.results.map((r) => (
-                      <li key={r} className="border-b border-border-light pb-4 text-[18px] font-semibold leading-snug">
+                      <li key={r} className="border-b border-line pb-4 text-[18px] font-medium leading-snug">
                         {r}
                       </li>
                     ))}
@@ -192,18 +184,18 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
       </section>
 
       {others.length > 0 && (
-        <section className="panel dark-section text-text-on-dark px-6 md:px-12 py-20 md:py-28">
+        <section className="border-t border-line px-6 md:px-12 py-20 md:py-28">
           <div className="mx-auto max-w-[1200px]">
             <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div>
-                <SectionLabel dark>Up next</SectionLabel>
-                <h2 className="display text-[1.7rem] md:text-[2.3rem]">
+                <SectionLabel>Up next</SectionLabel>
+                <h2 className="display text-[2rem] md:text-[2.5rem]">
                   More case studies
                 </h2>
               </div>
               <Link
                 href="/case-studies"
-                className="font-mono text-[12px] uppercase tracking-[0.16em] text-accent-soft hover:text-text-on-dark transition-colors duration-200"
+                className="self-start border-b border-line-strong pb-1 text-[14px] text-text hover:border-text md:self-auto"
               >
                 All case studies →
               </Link>
@@ -220,7 +212,6 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
       )}
 
       <CTABand
-        label="Your story next"
         title="Want one of these for your best customer?"
         text="Book a 15-minute call. We'll talk through who to feature and how little of your time it takes."
       />

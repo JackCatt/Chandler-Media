@@ -1,5 +1,5 @@
 /*
-  Site-wide settings. Change contact details, prices and the client list here,
+  Site-wide settings. Change contact details, ways to buy and the client list here,
   not in the page components. Anything marked CHECK still needs confirming.
 */
 
@@ -18,21 +18,16 @@ export const site = {
   bookingUrl:
     "mailto:jack@chandlermedia.co.uk?subject=Booking%20a%2015-minute%20call%20with%20Chandler%20Media",
 
-  // CHECK: set to true once the prices in `plans` are confirmed.
-  // Until then, prices only show on local and preview builds, not the live site.
-  pricesConfirmed: false,
-
   // CHECK: the old link pointed at the LinkedIn admin dashboard, which visitors can't open.
   linkedinUrl: "https://www.linkedin.com/company/35681739/",
 
   // CHECK: company number for the footer.
   companyNumber: "",
 
-  // CHECK: the silent looping clip behind the homepage headline. Upload a short
-  // MP4 (10-20 seconds, no sound, under 8 MB) to Cloudflare R2 and paste its URL
-  // here. Until then the hero shows a slowly moving still.
+  // CHECK: an optional silent loop (10-20 seconds, no sound, under 8 MB) that
+  // plays in the showreel frame on the homepage until someone presses play.
+  // Upload to Cloudflare R2 and paste the URL here. Empty shows the poster.
   heroLoop: "" as string,
-  heroPoster: "/stills/company-watch.jpg",
 
   showreel: {
     youtubeId: "BzWvN3N8Yjg",
@@ -50,8 +45,6 @@ export const site = {
 export const showDrafts =
   process.env.SHOW_DRAFTS === "1" || process.env.VERCEL_ENV === "preview";
 
-export const showPrices = site.pricesConfirmed || showDrafts;
-
 /*
   Pages that exist. Links to anything else are hidden on the live site, so
   visitors never hit a 404. Add each page here as it's built.
@@ -67,46 +60,38 @@ export const MIN_CASE_STUDIES_FOR_FILTER = 6;
 const allNav = [
   { href: "/case-studies", label: "Case studies" },
   { href: "/how-it-works", label: "How it works" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/programmes", label: "Programmes" },
   { href: "/about", label: "About" },
 ];
 
 export const nav = allNav.filter((item) => isLive(item.href));
 
 /*
-  Prices are per case study, excluding VAT. CHECK: all prices are placeholders.
+  Ways to buy. The site deliberately shows no prices: the call is where
+  pricing is discussed.
 */
 export const plans = [
   {
     id: "single",
-    kicker: "One take",
     name: "Single case study",
-    price: 2750,
-    unit: "per case study",
-    films: 1,
-    summary: "Try us with one customer story.",
-    points: ["The full kit, start to finish", "One customer, one complete story"],
+    summary: "One customer story, with the full kit.",
+    points: ["Everything in the spec", "A good way to start"],
+    cta: "Start with one",
   },
   {
     id: "six",
-    kicker: "The series",
     name: "6-month programme",
-    price: 2400,
-    unit: "per case study",
-    films: 6,
     summary: "Six case studies, one a month, billed monthly.",
-    points: ["A steady flow of proof for sales", "Save £350 on every case study"],
+    points: ["A steady flow of proof for sales", "A lower rate per case study"],
+    cta: "Talk about a programme",
     featured: true,
   },
   {
     id: "twelve",
-    kicker: "The full season",
     name: "12-month programme",
-    price: 2200,
-    unit: "per case study",
-    films: 12,
     summary: "Twelve case studies, one a month, billed monthly.",
-    points: ["A year of customer stories", "Save £550 on every case study"],
+    points: ["A year of customer stories", "Our best rate per case study"],
+    cta: "Talk about a programme",
   },
 ];
 
@@ -124,6 +109,3 @@ export const clients = [
   { name: "ClearCourse", logo: "/logos/clearcourse.png", width: 457 },
   { name: "Shopline", logo: "/logos/shopline.png", width: 500 },
 ];
-
-export const formatPrice = (n: number) =>
-  "£" + n.toLocaleString("en-GB", { maximumFractionDigits: 0 });
