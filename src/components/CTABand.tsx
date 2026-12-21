@@ -19,10 +19,10 @@ export default function CTABand({
       />
       <div className="relative mx-auto grid max-w-[1200px] gap-10 md:grid-cols-[1.4fr_1fr] md:items-end">
         <div>
-          <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.2em] text-cream">
+          <p className="mb-5 text-[15px] font-semibold text-cream">
             {label}
           </p>
-          <h2 className="text-[2.2rem] sm:text-[2.8rem] md:text-[3.4rem] font-bold leading-[1.04] tracking-[-0.035em]">
+          <h2 className="display text-[3.25rem] sm:text-[4.5rem] md:text-[5.5rem]">
             {title}
           </h2>
         </div>

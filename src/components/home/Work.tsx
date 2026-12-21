@@ -15,7 +15,7 @@ export default function Work() {
             <SectionLabel scene="02" dark>
               The work
             </SectionLabel>
-            <h2 className="text-[2rem] sm:text-[2.4rem] md:text-[2.8rem] font-bold leading-[1.08] tracking-[-0.03em]">
+            <h2 className="display text-[2.75rem] sm:text-[3.5rem] md:text-[4.25rem]">
               Stories we&rsquo;ve told.
             </h2>
           </div>

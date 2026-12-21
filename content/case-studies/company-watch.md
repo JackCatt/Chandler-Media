@@ -5,8 +5,8 @@ sectors: ["Financial services"]
 summary: "A filmed conversation between Company Watch's founder and a market specialist, built to deliver genuine thought leadership."
 youtubeId: "aGqoYMRGuCw"
 youtubeStart: 0
-# CHECK: add a poster image at /public/case-studies/company-watch.jpg and set it here.
-poster: ""
+# CHECK: this poster is YouTube's thumbnail; swap in a frame you prefer.
+poster: "/case-studies/company-watch.jpg"
 featured: true
 order: 3
 duration: ""

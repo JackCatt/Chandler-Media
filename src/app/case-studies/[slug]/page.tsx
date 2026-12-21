@@ -95,7 +95,7 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
               </li>
             </ol>
           </nav>
-          <h1 className="max-w-[920px] text-[2.5rem] sm:text-[3.2rem] md:text-[4rem] font-bold leading-[1.04] tracking-[-0.035em]">
+          <h1 className="max-w-[920px] display text-[3.25rem] sm:text-[4.5rem] md:text-[6rem]">
             {study.title}
           </h1>
           <p className="mt-6 max-w-[640px] text-[17px] md:text-[19px] leading-[1.65] text-muted-dark">
@@ -197,7 +197,7 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
             <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div>
                 <SectionLabel dark>Up next</SectionLabel>
-                <h2 className="text-[2rem] md:text-[2.4rem] font-bold leading-[1.1] tracking-[-0.03em]">
+                <h2 className="display text-[2.75rem] md:text-[3.75rem]">
                   More case studies
                 </h2>
               </div>

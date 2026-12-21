@@ -1,6 +1,6 @@
 /*
-  The small mono label above each section heading, styled like a film slate:
-  "SC. 02 — The work".
+  The kicker above a section heading: a short vermillion line of text with an
+  optional number, e.g. "01  What you get".
 */
 export default function SectionLabel({
   scene,
@@ -14,21 +14,21 @@ export default function SectionLabel({
   center?: boolean;
 }) {
   return (
-    <div className={`mb-6 flex flex-col ${center ? "items-center" : "items-start"}`}>
-      <div className="w-8 h-[2px] bg-accent mb-5" aria-hidden="true" />
-      <p
-        className={`font-mono text-[11px] tracking-[0.2em] uppercase ${
-          dark ? "text-muted-dark" : "text-muted"
-        }`}
-      >
-        {scene && (
-          <>
-            <span className={dark ? "text-accent-soft" : "text-accent-ink"}>Sc. {scene}</span>
-            <span aria-hidden="true"> — </span>
-          </>
-        )}
-        {children}
-      </p>
-    </div>
+    <p
+      className={`mb-5 flex items-center gap-3 text-[15px] font-semibold ${center ? "justify-center" : ""} ${
+        dark ? "text-accent-soft" : "text-accent-ink"
+      }`}
+    >
+      {scene && (
+        <span
+          className={`inline-flex h-7 min-w-7 items-center justify-center rounded-full px-2 font-mono text-[11px] font-medium ${
+            dark ? "bg-accent-soft/15" : "bg-accent/10"
+          }`}
+        >
+          {scene}
+        </span>
+      )}
+      {children}
+    </p>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import Logos from "@/components/home/Logos";
+import Marquee from "@/components/home/Marquee";
 import Kit from "@/components/home/Kit";
 import Work from "@/components/home/Work";
 import Process from "@/components/home/Process";
@@ -21,13 +22,14 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Marquee />
       <Logos />
       <Kit />
       <Work />
       <Process />
       <Buy />
       <Testimonial />
-      <CTABand label="Sc. 05 — Action" />
+      <CTABand label="Ready when you are" />
     </>
   );
 }

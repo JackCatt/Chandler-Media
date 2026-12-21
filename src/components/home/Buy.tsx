@@ -7,11 +7,11 @@ import Check from "../Check";
 
 export default function Buy() {
   return (
-    <section className="bg-white-section px-6 md:px-12 py-20 md:py-28">
+    <section className="bg-cream px-6 md:px-12 py-20 md:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-14 max-w-[720px]">
           <SectionLabel scene="04">Ways to buy</SectionLabel>
-          <h2 className="mb-6 text-[2rem] sm:text-[2.4rem] md:text-[2.8rem] font-bold leading-[1.08] tracking-[-0.03em]">
+          <h2 className="mb-6 display text-[2.75rem] sm:text-[3.5rem] md:text-[4.25rem]">
             Buy one. Or spread the cost across the year.
           </h2>
           <p className="text-[16px] leading-[1.75] text-muted">
@@ -28,22 +28,22 @@ export default function Buy() {
                 <div
                   className={`flex h-full flex-col rounded-lg p-7 md:p-8 ${
                     dark
-                      ? "dark-section text-text-on-dark ring-1 ring-dark"
+                      ? "bg-accent-strong text-cream md:-translate-y-3 shadow-[0_30px_60px_-30px_rgba(217,24,22,0.7)]"
                       : "border border-border-light bg-cream"
                   }`}
                 >
-                  <p className={`mb-1 font-mono text-[11px] uppercase tracking-[0.18em] ${dark ? "text-accent-soft" : "text-accent-ink"}`}>
+                  <p className={`mb-1 font-mono text-[11px] uppercase tracking-[0.18em] ${dark ? "text-cream" : "text-accent-ink"}`}>
                     {p.kicker}
                   </p>
-                  <h3 className="mb-6 text-[19px] font-semibold">{p.name}</h3>
+                  <h3 className="display mb-6 text-[2.2rem]">{p.name}</h3>
                   {showPrices && (<>
                   <p className="mb-1 flex items-baseline gap-2">
                     <span className="text-[2.6rem] font-bold tracking-[-0.03em] leading-none">
                       {formatPrice(p.price)}
                     </span>
-                    <span className={`text-[14px] ${dark ? "text-muted-dark" : "text-muted"}`}>+ VAT</span>
+                    <span className={`text-[14px] ${dark ? "text-cream" : "text-muted"}`}>+ VAT</span>
                   </p>
-                  <p className={`mb-6 text-[14px] ${dark ? "text-muted-dark" : "text-muted"}`}>
+                  <p className={`mb-6 text-[14px] ${dark ? "text-cream" : "text-muted"}`}>
                     {p.films === 1
                       ? p.unit
                       : `${p.unit} · ${formatPrice(p.price)} a month for ${p.films} months`}
@@ -52,17 +52,17 @@ export default function Buy() {
                   <p className={`mb-5 text-[15px] leading-[1.65] ${dark ? "text-text-on-dark" : "text-foreground"}`}>
                     {p.summary}
                   </p>
-                  <ul className={`mb-8 space-y-2 text-[14px] ${dark ? "text-muted-dark" : "text-muted"}`}>
+                  <ul className={`mb-8 space-y-2 text-[14px] ${dark ? "text-cream" : "text-muted"}`}>
                     {p.points.filter((pt) => showPrices || !pt.includes("£")).map((pt) => (
                       <li key={pt} className="flex gap-2.5">
-                        <span className="mt-[0.55em] h-1 w-3 shrink-0 bg-accent" aria-hidden="true" />
+                        <span className={`mt-[0.55em] h-1 w-3 shrink-0 ${dark ? "bg-cream" : "bg-accent"}`} aria-hidden="true" />
                         {pt}
                       </li>
                     ))}
                   </ul>
                   <Button
                     href={site.bookingUrl}
-                    variant={dark ? "primary" : "ghost-light"}
+                    variant={dark ? "cream" : "ghost-light"}
                     className="mt-auto w-full"
                   >
                     {p.films === 1 ? "Start with one" : "Talk about a programme"}

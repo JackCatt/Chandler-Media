@@ -32,7 +32,7 @@ export const site = {
     youtubeId: "BzWvN3N8Yjg",
     start: 11,
     // CHECK: a custom poster frame would look sharper than YouTube's thumbnail.
-    poster: undefined as string | undefined,
+    poster: "/stills/showreel.jpg" as string | undefined,
   },
 };
 
