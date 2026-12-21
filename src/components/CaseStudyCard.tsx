@@ -16,12 +16,8 @@ export default function CaseStudyCard({
   const poster = posterFor(study);
   const id = `cs-${study.slug}`;
   return (
-    <Link
-      href={`/case-studies/${study.slug}`}
-      aria-labelledby={`${id}-title`}
-      aria-describedby={`${id}-summary`}
-      className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-    >
+    /* The title is the link; its ::after stretches over the whole card. */
+    <div className="group relative">
       <div className="relative mb-5 aspect-video overflow-hidden rounded-lg bg-dark-raised">
         {poster && (
           <Image
@@ -55,14 +51,17 @@ export default function CaseStudyCard({
       <H
         className={`mb-2 font-semibold tracking-[-0.015em] ${large ? "text-[1.5rem] md:text-[1.9rem]" : "text-[1.2rem] md:text-[1.35rem]"} ${dark ? "text-text-on-dark" : "text-foreground"}`}
       >
-        <span id={`${id}-title`} className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">
-          <span className="sr-only">{study.client}: </span>
+        <Link
+          href={`/case-studies/${study.slug}`}
+          aria-describedby={`${id}-client ${id}-summary`}
+          className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">
           {study.title}
-        </span>
+        </Link>
+        <span id={`${id}-client`} className="sr-only">Client: {study.client}.</span>
       </H>
       <p id={`${id}-summary`} className={`max-w-[560px] text-[15px] leading-[1.7] ${dark ? "text-muted-dark" : "text-muted"}`}>
         {study.summary}
       </p>
-    </Link>
+    </div>
   );
 }

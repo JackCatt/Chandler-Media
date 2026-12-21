@@ -11,7 +11,8 @@ export default function CTABand({
   text?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-accent-strong px-6 md:px-12 py-20 md:py-28 text-cream">
+    <section className="pt-3 md:pt-5">
+     <div className="panel relative bg-accent-strong px-6 md:px-12 py-20 md:py-28 text-cream">
       {/* Clapperboard stripes */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-3 bg-[repeating-linear-gradient(-45deg,#17161B_0_14px,transparent_14px_28px)] opacity-90"
@@ -38,6 +39,7 @@ export default function CTABand({
           </div>
         </div>
       </div>
+     </div>
     </section>
   );
 }

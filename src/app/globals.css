@@ -225,3 +225,33 @@ body {
   line-height: 1.4;
   color: var(--foreground);
 }
+
+/* Rounded inset panels sitting on the cream page, like frames on a desk. */
+.panel {
+  margin-inline: 0.75rem;
+  border-radius: 20px;
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .panel {
+    margin-inline: 1.25rem;
+    border-radius: 28px;
+  }
+}
+
+/* Slow cinematic push-in, used on stills until a real loop is supplied. */
+@keyframes kenburns {
+  from { transform: scale(1.02) translate(0, 0); }
+  to { transform: scale(1.14) translate(-1.5%, -1%); }
+}
+.kenburns {
+  animation: kenburns 22s ease-in-out infinite alternate;
+}
+.kenburns[data-paused="true"] {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kenburns {
+    animation: none;
+  }
+}

@@ -33,7 +33,7 @@ export default function VideoPlayer({
 
   return (
     <div
-      className={`group/video relative aspect-video overflow-hidden rounded-lg bg-dark-raised ${className}`}
+      className={`group/video relative aspect-video overflow-hidden rounded-[16px] md:rounded-[24px] bg-dark-raised ${className}`}
     >
       {playing && youtubeId ? (
         <iframe

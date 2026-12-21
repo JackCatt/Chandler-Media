@@ -4,7 +4,7 @@ import Check from "../Check";
 
 export default function Logos() {
   return (
-    <section className="bg-white-section px-6 md:px-12 py-14 md:py-16">
+    <section className="px-6 md:px-12 pb-16 md:pb-20">
       <div className="mx-auto max-w-[1200px]">
         <h2 className="mb-10 text-center text-[15px] font-semibold text-muted">
           Trusted by marketing teams at<Check note="logos" />

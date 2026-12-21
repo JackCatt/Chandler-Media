@@ -80,7 +80,8 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
 
   return (
     <>
-      <section className="dark-section text-text-on-dark pt-32 md:pt-44">
+      <section className="pt-[84px]">
+       <div className="panel dark-section text-text-on-dark pt-14 pb-3 md:pt-20 md:pb-6">
         <div className="mx-auto max-w-[1296px] px-6 md:px-12">
           <nav aria-label="Breadcrumb" className="mb-8">
             <ol className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-dark">
@@ -111,9 +112,8 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
           </dl>
         </div>
 
-        <div className="relative mt-14 md:mt-20">
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-cream" aria-hidden="true" />
-          <div className="relative mx-auto max-w-[1296px] px-6 md:px-12">
+        <div className="mt-12 md:mt-16">
+          <div className="mx-auto max-w-[1296px] px-3 md:px-6">
             <VideoPlayer
               youtubeId={study.youtubeId}
               start={study.youtubeStart}
@@ -122,10 +122,10 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
               preload
               viewfinder
               label={study.client}
-              className="shadow-[0_30px_80px_-20px_rgba(23,22,27,0.55)]"
             />
           </div>
         </div>
+       </div>
       </section>
 
       <section className="bg-cream px-6 md:px-12 pt-16 pb-20 md:pt-24 md:pb-28">
@@ -192,7 +192,7 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
       </section>
 
       {others.length > 0 && (
-        <section className="dark-section text-text-on-dark px-6 md:px-12 py-20 md:py-28">
+        <section className="panel dark-section text-text-on-dark px-6 md:px-12 py-20 md:py-28">
           <div className="mx-auto max-w-[1200px]">
             <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div>

@@ -41,7 +41,7 @@ export default function Kit() {
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-12 md:mb-16 grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-end md:gap-16">
           <div>
-            <SectionLabel scene="01">What you get</SectionLabel>
+            <SectionLabel scene="02">What you get</SectionLabel>
             <h2 className="display text-[2.75rem] sm:text-[3.5rem] md:text-[4.25rem]">
               One interview. Everything your team needs.
             </h2>

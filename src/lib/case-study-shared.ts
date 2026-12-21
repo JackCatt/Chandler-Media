@@ -25,6 +25,8 @@ export type CaseStudy = {
   youtubeId?: string;
   youtubeStart?: number;
   poster?: string;
+  /** Optional silent MP4 (5-8 seconds) that plays when someone hovers the card. */
+  previewClip?: string;
   duration?: string;
   featured: boolean;
   order: number;

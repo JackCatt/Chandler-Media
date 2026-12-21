@@ -33,8 +33,8 @@ export default function Marquee() {
     </ul>
   );
   return (
-    <section className="relative bg-accent-strong pt-6 pb-10 md:pt-8 md:pb-14" aria-label="What's in every case study">
-      <div className="overflow-hidden" aria-hidden="true">
+    <section className="relative overflow-hidden py-10 md:py-14" aria-label="What's in every case study">
+      <div className="-mx-4 -rotate-[1.5deg] overflow-hidden border-y-2 border-dark bg-accent-strong py-4 md:py-6" aria-hidden="true">
         <div className="marquee-track flex w-max" data-paused={paused}>
           {row}
           {row}
@@ -43,7 +43,7 @@ export default function Marquee() {
       <button
         type="button"
         onClick={() => setPaused((p) => !p)}
-        className="absolute bottom-3 right-4 md:right-6 rounded-full bg-dark/25 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-cream hover:bg-dark/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+        className="absolute bottom-1 right-4 md:bottom-2 md:right-6 rounded-full border-2 border-dark bg-cream px-3 py-1 text-foreground font-mono text-[10px] uppercase tracking-[0.14em] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark"
         aria-pressed={paused}
       >
         {paused ? "Play" : "Pause"}

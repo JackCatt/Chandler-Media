@@ -41,8 +41,8 @@ export default function Nav({ items }: { items: NavItem[] }) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
         solid
-          ? "bg-dark/95 backdrop-blur-md shadow-[0_1px_0_0_rgba(245,244,240,0.06)]"
-          : "bg-transparent"
+          ? "bg-cream/90 backdrop-blur-md shadow-[0_1px_0_0_rgba(23,22,27,0.08)]"
+          : "bg-cream"
       }`}
     >
       <a
@@ -54,7 +54,7 @@ export default function Nav({ items }: { items: NavItem[] }) {
       <div className="mx-auto flex h-[72px] max-w-[1296px] items-center justify-between px-6 md:px-12">
         <Link href="/" className="hover:opacity-80 transition-opacity duration-200">
           <Image
-            src="/logo-white.png"
+            src="/logo-dark.png"
             alt="Chandler Media home"
             width={180}
             height={28}
@@ -72,8 +72,8 @@ export default function Nav({ items }: { items: NavItem[] }) {
                   <Link
                     href={item.href}
                     aria-current={current ? "page" : undefined}
-                    className={`text-[13px] font-medium transition-colors duration-200 ${
-                      current ? "text-text-on-dark" : "text-text-on-dark/70 hover:text-text-on-dark"
+                    className={`text-[14px] font-medium transition-colors duration-200 ${
+                      current ? "text-foreground underline decoration-accent decoration-2 underline-offset-[6px]" : "text-foreground/70 hover:text-foreground"
                     }`}
                   >
                     {item.label}
@@ -87,7 +87,7 @@ export default function Nav({ items }: { items: NavItem[] }) {
 
         <button
           type="button"
-          className="md:hidden -mr-2 p-2 text-text-on-dark"
+          className="md:hidden -mr-2 p-2 text-foreground"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((o) => !o)}
@@ -107,14 +107,14 @@ export default function Nav({ items }: { items: NavItem[] }) {
         id="mobile-menu"
         aria-label="Main"
         hidden={!open}
-        className="md:hidden border-t border-border-dark px-6 pb-8 pt-4"
+        className="md:hidden border-t border-border-light px-6 pb-8 pt-4"
       >
         <ul className="mb-6">
           {items.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="block py-3 text-lg font-semibold text-text-on-dark border-b border-border-dark"
+                className="display block py-3 text-[2rem] text-foreground border-b border-border-light"
               >
                 {item.label}
               </Link>
@@ -128,7 +128,7 @@ export default function Nav({ items }: { items: NavItem[] }) {
 }
 
 function NavCta({ full = false }: { full?: boolean }) {
-  const cls = `inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold text-white bg-accent-strong rounded hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-dark transition-colors duration-200 ${
+  const cls = `inline-flex items-center justify-center rounded-full border-2 border-dark px-5 py-2 text-[13px] font-semibold text-white bg-accent-strong shadow-[3px_3px_0_#17161B] hover:bg-accent-hover hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#17161B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark transition-[background-color,transform,box-shadow] duration-150 ${
     full ? "w-full py-3.5 text-[15px]" : ""
   }`;
   return /^(https?:|mailto:)/.test(site.bookingUrl) ? (

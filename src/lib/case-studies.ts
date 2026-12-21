@@ -40,6 +40,7 @@ function load(file: string): CaseStudy {
     youtubeId: data.youtubeId || undefined,
     youtubeStart: data.youtubeStart ?? 0,
     poster: data.poster || undefined,
+    previewClip: data.previewClip || undefined,
     duration: data.duration || undefined,
     featured: Boolean(data.featured),
     order: data.order ?? 999,

@@ -6,6 +6,7 @@ summary: "One or two sentences for the case study card."
 youtubeId: ""        # the part after watch?v= in the YouTube link
 youtubeStart: 0      # seconds to skip at the start, usually 0
 poster: "/case-studies/client-name.jpg"
+previewClip: ""      # optional: link to a silent 5-8 second MP4 that plays on hover
 featured: false      # true shows it on the homepage
 order: 10            # lower numbers appear first
 duration: "2:30"

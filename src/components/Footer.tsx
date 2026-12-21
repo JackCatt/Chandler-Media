@@ -29,7 +29,7 @@ const columns = allColumns
 
 export default function Footer() {
   return (
-    <footer className="dark-section text-text-on-dark px-6 md:px-12 pt-16 pb-10 md:pt-20">
+    <footer className="panel dark-section mt-3 mb-3 md:mt-5 md:mb-5 text-text-on-dark px-6 md:px-12 pt-16 pb-10 md:pt-20">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(var(--cols),1fr)_1.2fr] md:gap-10" style={{ "--cols": columns.length } as React.CSSProperties}>
           <div>

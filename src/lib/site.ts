@@ -28,6 +28,12 @@ export const site = {
   // CHECK: company number for the footer.
   companyNumber: "",
 
+  // CHECK: the silent looping clip behind the homepage headline. Upload a short
+  // MP4 (10-20 seconds, no sound, under 8 MB) to Cloudflare R2 and paste its URL
+  // here. Until then the hero shows a slowly moving still.
+  heroLoop: "" as string,
+  heroPoster: "/stills/company-watch.jpg",
+
   showreel: {
     youtubeId: "BzWvN3N8Yjg",
     start: 11,

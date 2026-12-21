@@ -6,6 +6,7 @@ import Kit from "@/components/home/Kit";
 import Work from "@/components/home/Work";
 import Process from "@/components/home/Process";
 import Buy from "@/components/home/Buy";
+import Why from "@/components/home/Why";
 import Testimonial from "@/components/home/Testimonial";
 import CTABand from "@/components/CTABand";
 import { site, showPrices } from "@/lib/site";
@@ -23,9 +24,10 @@ export default function Home() {
     <>
       <Hero />
       <Marquee />
+      <Work />
       <Logos />
       <Kit />
-      <Work />
+      <Why />
       <Process />
       <Buy />
       <Testimonial />
