@@ -108,4 +108,5 @@ export const clients = [
   { name: "Tenzo", logo: "/logos/tenzo.png", width: 253 },
   { name: "ClearCourse", logo: "/logos/clearcourse.png", width: 457 },
   { name: "Shopline", logo: "/logos/shopline.png", width: 500 },
+  { name: "FoodOp", logo: "/logos/foodop.png", width: 385 },
 ];

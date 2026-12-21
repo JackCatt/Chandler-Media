@@ -9,7 +9,7 @@ export default function Logos() {
         <h2 className="mono-label mb-10 text-center">
           Trusted by marketing teams at<Check note="logos" />
         </h2>
-        <ul className="grid grid-cols-2 items-center gap-x-10 gap-y-10 sm:grid-cols-4 lg:grid-cols-7">
+        <ul className="grid grid-cols-2 items-center gap-x-10 gap-y-10 sm:grid-cols-4 lg:grid-cols-8">
           {clients.map((c) => (
             <li key={c.name} className="flex justify-center">
               <Image
