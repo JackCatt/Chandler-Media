@@ -136,3 +136,74 @@ body {
   vertical-align: 0.15em;
   white-space: nowrap;
 }
+
+/* Written case study text (rendered from Markdown). */
+.story {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--foreground);
+}
+.story > * + * {
+  margin-top: 1.1em;
+}
+.story h2 {
+  margin-top: 2.4em;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.story h2:first-child {
+  margin-top: 0;
+}
+.story h3 {
+  margin-top: 2em;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.story h2 + *,
+.story h3 + * {
+  margin-top: 0.6em;
+}
+.story p,
+.story li {
+  color: #3d3c39;
+}
+.story ul {
+  list-style: none;
+  padding: 0;
+}
+.story ul li {
+  position: relative;
+  padding-left: 1.5em;
+}
+.story ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.85em;
+  width: 0.75em;
+  height: 2px;
+  background: var(--accent);
+}
+.story ol {
+  list-style: decimal;
+  padding-left: 1.3em;
+}
+.story a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.story strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.story blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1.2em;
+  font-size: 1.25em;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--foreground);
+}

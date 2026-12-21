@@ -9,7 +9,7 @@ export default function Hero() {
   const from = Math.min(...plans.map((p) => p.price));
   return (
     <section className="dark-section text-text-on-dark">
-      <div className="mx-auto max-w-[1200px] px-6 md:px-12 pt-32 md:pt-44">
+      <div className="mx-auto max-w-[1296px] px-6 md:px-12 pt-32 md:pt-44">
         <p className="mb-8 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-dark">
           <span className="rec-dot inline-block h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
           <span>
@@ -51,7 +51,7 @@ export default function Hero() {
       {/* The showreel. It sits half in the dark hero and half in the cream section below. */}
       <div className="relative mt-16 md:mt-24">
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-cream" aria-hidden="true" />
-        <div className="relative mx-auto max-w-[1200px] px-6 md:px-12">
+        <div className="relative mx-auto max-w-[1296px] px-6 md:px-12">
           <VideoPlayer
             youtubeId={site.showreel.youtubeId}
             start={site.showreel.start}

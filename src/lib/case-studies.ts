@@ -1,44 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { SECTORS, type CaseStudy, type Sector } from "./case-study-shared";
+
+export * from "./case-study-shared";
 
 /*
   Case studies live in /content/case-studies, one Markdown file each.
   The file name becomes the URL: company-watch.md -> /case-studies/company-watch.
   See /content/case-studies/README.md for the fields you can use.
 */
-
-export const SECTORS = [
-  "Fintech",
-  "Payments",
-  "Lending",
-  "Wealthtech",
-  "Investment",
-  "Financial services",
-  "B2B software",
-] as const;
-
-export type Sector = (typeof SECTORS)[number];
-
-export type CaseStudy = {
-  slug: string;
-  title: string;
-  client: string;
-  sectors: Sector[];
-  summary: string;
-  youtubeId?: string;
-  youtubeStart?: number;
-  poster?: string;
-  duration?: string;
-  featured: boolean;
-  order: number;
-  quote?: string;
-  quoteName?: string;
-  quoteRole?: string;
-  results: string[];
-  deliverables: string[];
-  body: string;
-};
 
 const DIR = path.join(process.cwd(), "content", "case-studies");
 
@@ -97,11 +68,4 @@ export function getFeaturedCaseStudies(limit = 3): CaseStudy[] {
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return getCaseStudies().find((c) => c.slug === slug);
-}
-
-/** The poster to show before a film plays: our own image, else YouTube's. */
-export function posterFor(c: { poster?: string; youtubeId?: string }): string | undefined {
-  if (c.poster) return c.poster;
-  if (c.youtubeId) return `https://i.ytimg.com/vi/${c.youtubeId}/maxresdefault.jpg`;
-  return undefined;
 }

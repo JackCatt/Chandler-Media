@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { type CaseStudy, posterFor } from "@/lib/case-studies";
+import { type CaseStudySummary, posterFor } from "@/lib/case-study-shared";
 
 export default function CaseStudyCard({
   study,
@@ -8,15 +8,18 @@ export default function CaseStudyCard({
   dark = true,
   headingLevel: H = "h3",
 }: {
-  study: CaseStudy;
+  study: CaseStudySummary;
   large?: boolean;
   dark?: boolean;
   headingLevel?: "h2" | "h3";
 }) {
   const poster = posterFor(study);
+  const id = `cs-${study.slug}`;
   return (
     <Link
       href={`/case-studies/${study.slug}`}
+      aria-labelledby={`${id}-title`}
+      aria-describedby={`${id}-summary`}
       className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
       <div className="relative mb-5 aspect-video overflow-hidden rounded-lg bg-dark-raised">
@@ -32,7 +35,7 @@ export default function CaseStudyCard({
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent" aria-hidden="true" />
         <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between md:bottom-5 md:left-5 md:right-5">
-          <span className="flex items-center gap-2.5 rounded-full bg-dark/70 py-1.5 pl-1.5 pr-3.5 backdrop-blur-sm font-mono text-[11px] uppercase tracking-[0.14em] text-text-on-dark">
+          <span aria-hidden="true" className="flex items-center gap-2.5 rounded-full bg-dark/70 py-1.5 pl-1.5 pr-3.5 backdrop-blur-sm font-mono text-[11px] uppercase tracking-[0.14em] text-text-on-dark">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent-strong transition-transform duration-300 group-hover:scale-110" aria-hidden="true">
               <svg width="8" height="9" viewBox="0 0 16 18" className="ml-px">
                 <path d="M15 9L1 17V1L15 9Z" fill="#fff" />
@@ -44,7 +47,7 @@ export default function CaseStudyCard({
         </div>
       </div>
 
-      <p className={`mb-2 font-mono text-[11px] uppercase tracking-[0.14em] ${dark ? "text-muted-dark" : "text-muted"}`}>
+      <p aria-hidden="true" className={`mb-2 font-mono text-[11px] uppercase tracking-[0.14em] ${dark ? "text-muted-dark" : "text-muted"}`}>
         {study.client}
         <span aria-hidden="true"> · </span>
         {study.sectors.join(" · ")}
@@ -52,11 +55,12 @@ export default function CaseStudyCard({
       <H
         className={`mb-2 font-semibold tracking-[-0.015em] ${large ? "text-[1.5rem] md:text-[1.9rem]" : "text-[1.2rem] md:text-[1.35rem]"} ${dark ? "text-text-on-dark" : "text-foreground"}`}
       >
-        <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">
+        <span id={`${id}-title`} className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">
+          <span className="sr-only">{study.client}: </span>
           {study.title}
         </span>
       </H>
-      <p className={`max-w-[560px] text-[15px] leading-[1.7] ${dark ? "text-muted-dark" : "text-muted"}`}>
+      <p id={`${id}-summary`} className={`max-w-[560px] text-[15px] leading-[1.7] ${dark ? "text-muted-dark" : "text-muted"}`}>
         {study.summary}
       </p>
     </Link>

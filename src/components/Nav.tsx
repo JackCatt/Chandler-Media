@@ -48,7 +48,7 @@ export default function Nav() {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-6 md:px-12">
+      <div className="mx-auto flex h-[72px] max-w-[1296px] items-center justify-between px-6 md:px-12">
         <Link href="/" className="hover:opacity-80 transition-opacity duration-200">
           <Image
             src="/logo-white.png"
