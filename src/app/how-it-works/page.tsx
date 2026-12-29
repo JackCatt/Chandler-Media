@@ -47,7 +47,7 @@ const wear = {
 
 const scenes = [
   { title: "The interview", desc: "Two cameras, one relaxed conversation. They talk to the person next to the camera, never down the lens.", still: "interview", position: "68% 50%", alt: "A customer being interviewed in front of warm, softly lit shelves" },
-  { title: "The product", desc: "Shown where it’s really used, by the people who use it.", still: "product", position: "28% 50%", alt: "A restaurant manager using a tablet with a guest in a garden" },
+  { title: "The product", desc: "Shown where it’s really used, by the people who use it.", still: "till", position: "50% 50%", alt: "A hand tapping an order into a restaurant till screen" },
   { title: "The b-roll", desc: "Hands, movement, a room at work. The best of it is usually the thing nobody staged.", still: "event", position: "50% 50%", alt: "Guests deep in conversation at a busy event" },
 ];
 
