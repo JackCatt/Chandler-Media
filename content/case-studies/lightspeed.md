@@ -6,6 +6,7 @@ summary: "The story of a Lightspeed customer and the partnership behind their su
 youtubeId: "aAFTsUskkqk"
 youtubeStart: 2
 poster: "/case-studies/lightspeed.jpg"
+posterPosition: "84% 50%"
 featured: true
 order: 1
 # CHECK: add the real running time, e.g. "2:34"

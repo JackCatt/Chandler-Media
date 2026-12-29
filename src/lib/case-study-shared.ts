@@ -25,6 +25,8 @@ export type CaseStudy = {
   youtubeId?: string;
   youtubeStart?: number;
   poster?: string;
+  /** Which part of the poster to keep when it is cropped tall, e.g. "80% 50%". */
+  posterPosition?: string;
   /** Optional silent MP4 (5-8 seconds) that plays when someone hovers the card. */
   previewClip?: string;
   duration?: string;

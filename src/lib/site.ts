@@ -3,6 +3,19 @@
   not in the page components. Anything marked CHECK still needs confirming.
 */
 
+export type DeckItem = {
+  still: string;
+  position: string;
+  name: string;
+  detail: string;
+  title: string;
+  /** Plays the film in place... */
+  youtubeId?: string;
+  start?: number;
+  /** ...or links to the case study instead. */
+  href?: string;
+};
+
 export const site = {
   name: "Chandler Media",
   url: "https://chandlermedia.co.uk",
@@ -24,17 +37,17 @@ export const site = {
   // CHECK: company number for the footer.
   companyNumber: "",
 
-  // CHECK: an optional silent loop (10-20 seconds, no sound, under 8 MB) that
-  // plays in the showreel frame on the homepage until someone presses play.
-  // Upload to Cloudflare R2 and paste the URL here. Empty shows the poster.
-  heroLoop: "" as string,
-
-  showreel: {
-    youtubeId: "BzWvN3N8Yjg",
-    start: 11,
-    // CHECK: a custom poster frame would look sharper than YouTube's thumbnail.
-    poster: "/stills/showreel.jpg" as string | undefined,
-  },
+  /*
+    The fanned cards at the top of the homepage. The first one starts in the
+    middle. "position" is which part of the still to keep in the tall crop.
+  */
+  deck: [
+    { still: "/stills/showreel.jpg", position: "70% 50%", name: "Chandler Media", detail: "Showreel", title: "Real customers, telling their own stories.", youtubeId: "BzWvN3N8Yjg", start: 11 },
+    { still: "/stills/lightspeed.jpg", position: "80% 50%", name: "Lightspeed", detail: "Fintech and payments", title: "A Lightspeed customer story", youtubeId: "aAFTsUskkqk", start: 2 },
+    { still: "/stills/lightspeed-location.jpg", position: "56% 50%", name: "Lightspeed", detail: "On location", title: "A Lightspeed customer story", href: "/case-studies/lightspeed" },
+    { still: "/stills/maven.jpg", position: "36% 50%", name: "Maven", detail: "Investment", title: "Putting investment to work", href: "/case-studies/maven" },
+    { still: "/stills/company-watch.jpg", position: "58% 50%", name: "Company Watch", detail: "Financial services", title: "Thought leadership on film", youtubeId: "aGqoYMRGuCw", start: 0 },
+  ] as DeckItem[],
 };
 
 /*

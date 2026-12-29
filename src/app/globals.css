@@ -1,30 +1,27 @@
 @import "tailwindcss";
 
 /*
-  Chandler Media design tokens: dark, precise, restrained.
-  The brand vermillion is used sparingly: a dot, a number, a glow.
-    --bg        page background (near-black)
-    --surface   cards and raised areas
-    --surface-2 the top of a card gradient
-    --line      hairline borders; --line-strong for outlines and buttons
-    --text      primary text; --muted secondary text (5.7:1);
-    --dim       the grey second line of headlines (large text only, 3.7:1)
-    --accent-soft  small red text on dark (5.8:1)
-    --cream     primary buttons
+  Chandler Media design tokens: warm black, soft glass, no background effects.
+  The brand vermillion is kept for the round "book" button and tiny details.
+    --bg        page background (warm near-black)
+    --surface   see-through cards and rows; --surface-2 when raised or active
+    --line      faint borders; --line-strong for outlines
+    --text      primary text (cream); --muted secondary text; --dim large text only
+    --cream     the light panel; pill buttons are white
 */
 :root {
-  --bg: #0B0B0D;
-  --surface: #121215;
-  --surface-2: #18181C;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --text: #EDEDEF;
-  --muted: #8B8B94;
-  --dim: #6E6E77;
+  --bg: #0A0709;
+  --surface: rgba(255, 236, 214, 0.075);
+  --surface-2: rgba(255, 236, 214, 0.13);
+  --line: rgba(255, 240, 224, 0.08);
+  --line-strong: rgba(255, 240, 224, 0.16);
+  --text: #FBF6EE;
+  --muted: #B3AAA2;
+  --dim: #8C827B;
   --accent: #F51B1A;
-  --accent-soft: #FF5A4E;
-  --cream: #F5F4F0;
-  --dark: #17161B;
+  --accent-soft: #FF6A5C;
+  --cream: #F1DFC8;
+  --dark: #17110F;
 }
 
 @theme inline {
@@ -40,16 +37,15 @@
   --color-accent-soft: var(--accent-soft);
   --color-cream: var(--cream);
   --color-dark: var(--dark);
-  --font-sans: var(--font-geist);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter-tight);
 }
 
 html {
   color-scheme: dark;
+  background: var(--bg);
 }
 
 body {
-  background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -67,71 +63,108 @@ body {
   color: #fff;
 }
 
-/* Headlines: Geist, medium-heavy, tightly tracked, sentence case.
-   A <span class="text-dim"> inside gives the grey second line. */
+/* Headlines: tight and plain, sentence case.
+   A <span class="text-dim"> inside gives the quieter second line. */
 .display {
-  font-family: var(--font-geist), system-ui, sans-serif;
   font-weight: 560;
-  letter-spacing: -0.04em;
-  line-height: 1.02;
+  letter-spacing: -0.028em;
+  line-height: 1.04;
   text-wrap: balance;
 }
 
-/* Small technical labels: CLIENT · SECTOR, STEP 01. */
-.mono-label {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+/* Small quiet labels above headings and on cards. */
+.quiet-label {
+  font-size: 15px;
   color: var(--muted);
 }
 
-/* A faint grid behind page headers, fading out from the top. */
-.grid-bg {
-  position: relative;
-  isolation: isolate;
+/* See-through rounded card. */
+.glass {
+  border-radius: 28px;
+  background: var(--surface);
 }
-.grid-bg::before {
+
+/* The soft blur at the foot of a photo card (see PhotoBlur.tsx). */
+.photo-blur {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, #000 32%, transparent 54%);
+  mask-image: linear-gradient(to top, #000 32%, transparent 54%);
+}
+.photo-blur img {
+  filter: blur(26px);
+  transform: scale(1.55);
+}
+.photo-blur::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
-  opacity: 0.6;
-  pointer-events: none;
+  background: linear-gradient(to top, rgba(24, 14, 10, 0.72), rgba(24, 14, 10, 0.4) 40%, transparent 60%);
 }
 
-/* The soft vermillion glow under the showreel and behind the closing call to action. */
-.glow-under {
+/* The fanned deck of film cards. --o is how far a card is from the middle. */
+.deck {
+  --w: clamp(230px, 62vw, 330px);
   position: relative;
-  isolation: isolate;
+  height: calc(var(--w) * 1.42 + 40px);
+  touch-action: pan-y;
+  user-select: none;
 }
-.glow-under::before {
-  content: "";
+.deck-card {
   position: absolute;
-  z-index: -1;
-  left: 10%;
-  right: 10%;
-  bottom: -60px;
-  height: 240px;
-  background: radial-gradient(ellipse at center, rgba(245, 27, 26, 0.26), transparent 70%);
-  filter: blur(30px);
-  pointer-events: none;
+  left: 50%;
+  top: 0;
+  width: var(--w);
+  aspect-ratio: 0.704;
+  border-radius: 40px;
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  transform:
+    translateX(calc(-50% + var(--o) * var(--w) * 1.1))
+    translateY(calc(var(--a) * var(--a) * 11px))
+    rotate(calc(var(--o) * 6deg))
+    scale(var(--grow, 1));
+  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1), filter 0.6s;
+}
+.deck-card:not([data-active="true"]) {
+  filter: brightness(0.5);
+}
+/* Pointing at a card (or tabbing to it) enlarges it and brings it to the front.
+   Only for a mouse or trackpad: on touch screens a tap would leave it stuck big. */
+@media (hover: hover) {
+  .deck-card:hover {
+    --grow: 1.12;
+    z-index: 10 !important;
+  }
+  .deck-card:not([data-active="true"]):hover {
+    filter: brightness(0.95);
+  }
+  .grow-card:hover {
+    transform: scale(1.05);
+    z-index: 1;
+  }
+}
+.deck-card:focus-visible {
+  --grow: 1.12;
+  z-index: 10 !important;
+}
+.grow-card {
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 
-/* The glowing red dot. */
-.live-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
+.film-dialog {
+  margin: auto;
+  width: min(1100px, 94vw);
+  max-width: none;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #000;
+}
+.film-dialog::backdrop {
+  background: rgba(10, 7, 9, 0.85);
+  backdrop-filter: blur(12px);
 }
 
 /* Scroll reveal. Content is only hidden once JavaScript has loaded (the "js"
@@ -152,23 +185,11 @@ body {
 .stagger-5 { transition-delay: 0.25s; }
 .stagger-6 { transition-delay: 0.3s; }
 
-/* The blinking "REC" dot on the video frame. */
-@keyframes rec-blink {
-  0%, 55% { opacity: 1; }
-  60%, 100% { opacity: 0.2; }
-}
-.rec-dot {
-  animation: rec-blink 1.6s steps(1, end) infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .js .fade-in-up {
     opacity: 1;
     transform: none;
     transition: none;
-  }
-  .rec-dot {
-    animation: none;
   }
   *,
   *::before,
@@ -180,7 +201,6 @@ body {
 /* Draft markers: anything that still needs confirming. Search the code for
    <Check to find them all. Hidden on the live site. */
 .check-tag {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.7em;
   font-weight: 600;
   letter-spacing: 0.04em;

@@ -26,7 +26,7 @@ export default function CaseStudiesPage() {
         intro="Real customers, telling their own stories, for fintech, financial services and B2B tech brands."
         compact
       />
-      <section className="border-t border-line px-6 md:px-12 py-14 md:py-20">
+      <section className="px-4 md:px-12 pb-14 md:pb-20">
         <div className="mx-auto max-w-[1200px]">
           {/* The fallback is the full, unfiltered grid: it's what search engines
               and visitors without JavaScript see. */}

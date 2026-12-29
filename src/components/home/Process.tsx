@@ -35,36 +35,40 @@ const steps = [
 
 export default function Process() {
   return (
-    <section className="border-b border-line px-6 py-24 md:px-12 md:py-32">
-      <div className="mx-auto max-w-[1200px]">
-        <div className="mb-14 max-w-[760px]">
-          <SectionLabel scene="03">How it works</SectionLabel>
-          <h2 className="display text-[2.25rem] sm:text-[2.75rem] md:text-[3rem]">
-            A clear process. <span className="text-dim">Built around your customer&rsquo;s diary, not ours.</span>
+    <section id="how-it-works" className="scroll-mt-20 px-4 py-16 md:px-12 md:py-24">
+      <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div className="px-2 md:px-0 lg:sticky lg:top-32 lg:self-start">
+          <SectionLabel>How it works</SectionLabel>
+          <h2 className="display text-[2.25rem] sm:text-[2.75rem] md:text-[3.5rem]">
+            You pick the customer. <span className="text-dim">We do the rest.</span>
           </h2>
-          <p className="mt-6 max-w-[600px] text-[17px] leading-[1.65] text-muted">
+          <p className="mt-5 max-w-[460px] text-[17px] leading-[1.55] text-muted">
             Chasing customers, booking diaries, wrangling approvals. That&rsquo;s usually why case
             studies stall. It&rsquo;s our job, not yours.{" "}
             <Draft note="time estimate">All in, expect to spend under two hours on each one.</Draft>
           </p>
         </div>
 
-        <ol className="grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
-          {steps.map((s, i) => (
-            <ScrollReveal as="li" key={s.title} stagger={i + 1} className="flex flex-col bg-surface p-6 md:p-7">
-              <span className="mono-label">Step {String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mb-2 mt-5 text-[16px] font-medium tracking-[-0.01em]">{s.title}</h3>
-              <p className="text-[14px] leading-[1.65] text-muted">{s.desc}</p>
-              {showDrafts && (
-                <p className="mono-label mt-auto pt-6 text-[11px]">
-                  <span className="sr-only">Your time: </span>
-                  <span aria-hidden="true">You: </span>
-                  <span className="text-text">{s.time}</span>
-                </p>
-              )}
-            </ScrollReveal>
-          ))}
-        </ol>
+        <div>
+          <ol className="grid gap-3">
+            {steps.map((s, i) => (
+              <ScrollReveal as="li" key={s.title} className="glass flex items-start gap-5 p-5 md:p-6">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface-2 text-[17px] font-medium" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div className="flex-1">
+                  <h3 className="text-[1.25rem] font-medium leading-tight tracking-[-0.02em]">{s.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-[1.5] text-muted">{s.desc}</p>
+                </div>
+                {showDrafts && (
+                  <p className="shrink-0 text-[14px]">
+                    <span className="text-muted">You: </span>
+                    {s.time}
+                  </p>
+                )}
+              </ScrollReveal>
+            ))}
+          </ol>
 
         <div className="mt-8 flex flex-col gap-3 text-[14px] text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
@@ -75,6 +79,7 @@ export default function Process() {
               The full process →
             </Link>
           )}
+        </div>
         </div>
       </div>
     </section>

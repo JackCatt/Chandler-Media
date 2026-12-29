@@ -6,6 +6,7 @@ summary: "How one of Maven's investee companies is putting their funding to work
 # CHECK: this film isn't hosted anywhere the site can reach. Add its YouTube ID.
 youtubeId: ""
 poster: "/case-studies/maven.jpg"
+posterPosition: "32% 50%"
 featured: true
 order: 2
 duration: ""

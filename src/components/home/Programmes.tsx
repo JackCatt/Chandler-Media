@@ -7,10 +7,10 @@ import SectionLabel from "../SectionLabel";
 /* Ways to buy. No prices on the site: the call is where that conversation happens. */
 export default function Programmes() {
   return (
-    <section className="px-6 py-24 md:px-12 md:py-32">
+    <section id="programmes" className="scroll-mt-20 px-4 py-16 md:px-12 md:py-24">
       <div className="mx-auto max-w-[1200px]">
-        <SectionLabel scene="04">Ways to buy</SectionLabel>
-        <h2 className="display max-w-[760px] text-[2.25rem] sm:text-[2.75rem] md:text-[3rem]">
+        <SectionLabel>Ways to buy</SectionLabel>
+        <h2 className="display max-w-[760px] text-[2.25rem] sm:text-[2.75rem] md:text-[3.5rem]">
           Buy one. <span className="text-dim">Or spread the cost across the year.</span>
         </h2>
         <p className="mt-6 max-w-[600px] text-[17px] leading-[1.65] text-muted">
@@ -18,21 +18,21 @@ export default function Programmes() {
           a lower rate per case study.
         </p>
 
-        <ul className="mt-14 grid gap-4 md:grid-cols-3">
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
           {plans.map((p, i) => (
             <ScrollReveal
               as="li"
               key={p.id}
               stagger={i + 1}
-              className={`flex flex-col rounded-[14px] border p-7 ${
+              className={`flex flex-col rounded-[32px] p-7 md:p-8 ${
                 p.featured
-                  ? "border-accent/50 bg-[linear-gradient(180deg,rgba(245,27,26,0.08),var(--surface)_45%)]"
-                  : "border-line bg-surface"
+                  ? "bg-surface-2"
+                  : "bg-surface"
               }`}
             >
-              <h3 className="mono-label">{p.name}</h3>
-              <p className="mt-4 text-[1.35rem] font-medium leading-snug tracking-[-0.025em]">{p.summary}</p>
-              <ul className="my-6 space-y-2.5 text-[14px] text-muted">
+              <h3 className="quiet-label">{p.name}</h3>
+              <p className="mt-4 text-[1.6rem] font-medium leading-snug tracking-[-0.02em]">{p.summary}</p>
+              <ul className="my-6 space-y-2.5 text-[16px] text-muted">
                 {p.points.map((pt) => (
                   <li key={pt} className="flex gap-2.5">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="mt-0.5 shrink-0 text-text" aria-hidden="true">
