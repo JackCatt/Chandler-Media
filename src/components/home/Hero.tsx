@@ -5,7 +5,7 @@ import Deck from "./Deck";
 /* The headline and main buttons, with the fanned deck of films underneath. */
 export default function Hero() {
   return (
-    <section className="overflow-hidden pb-16 pt-24 md:pt-32">
+    <section className="overflow-hidden pb-6 pt-24 md:pt-32">
       <div className="mx-auto max-w-[1160px] px-6 text-center">
         <h1 className="display text-[2.4rem] sm:text-[3rem] md:text-[3.6rem] lg:text-[4.4rem]">
           Your happiest customer, on camera.{" "}

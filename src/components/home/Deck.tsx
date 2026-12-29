@@ -1,15 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import PhotoBlur from "../PhotoBlur";
 import type { DeckItem } from "@/lib/site";
 
 /*
-  The fanned deck of film cards. Swipe, use the arrows, or press a side card to
-  bring it to the middle. The row underneath describes the card in the middle
-  and plays its film (YouTube only loads once someone presses play).
+  The fanned deck of film cards. Swipe, use the arrow keys, or press a side card
+  to bring it to the middle. Pressing the middle card plays its film (YouTube only
+  loads then), or opens its case study if the film isn't online yet.
 */
 export default function Deck({ items }: { items: DeckItem[] }) {
   const [active, setActive] = useState(0);
@@ -19,7 +19,7 @@ export default function Deck({ items }: { items: DeckItem[] }) {
   const swiped = useRef(false);
 
   const n = items.length;
-  const current = items[active];
+  const router = useRouter();
   const move = (by: number) => setActive((a) => (a + by + n) % n);
   // Shortest way round the loop, so the deck always has cards on both sides.
   const offset = (i: number) => {
@@ -32,10 +32,23 @@ export default function Deck({ items }: { items: DeckItem[] }) {
     dialog.current?.showModal();
   };
 
+  const press = (item: DeckItem, i: number) => {
+    if (swiped.current) return;
+    if (i !== active) setActive(i);
+    else if (item.youtubeId) play(item);
+    else router.push(item.href ?? "/case-studies");
+  };
+
   return (
     <div>
       <div
         className="deck"
+        role="group"
+        aria-label="Our films"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") move(1);
+          if (e.key === "ArrowLeft") move(-1);
+        }}
         onPointerDown={(e) => {
           downAt.current = e.clientX;
           swiped.current = false;
@@ -54,17 +67,17 @@ export default function Deck({ items }: { items: DeckItem[] }) {
         {items.map((item, i) => {
           const o = offset(i);
           return (
-            // The arrows and the button below do the same job for keyboards and screen readers.
-            <div
+            <button
+              type="button"
               key={item.still}
-              className="deck-card cursor-pointer"
+              className="deck-card cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-cream"
               data-active={o === 0}
-              aria-hidden="true"
+              aria-label={`${o !== 0 ? "Show" : item.youtubeId ? "Watch" : "View case study"}: ${item.name}, ${item.detail}`}
               style={{ "--o": o, "--a": Math.abs(o), zIndex: 5 - Math.abs(o) } as React.CSSProperties}
-              onClick={() => {
-                if (swiped.current) return;
-                if (o !== 0) setActive(i);
-                else if (item.youtubeId) play(item);
+              onClick={(e) => {
+                // Keyboard presses never follow a swipe.
+                if (e.detail === 0) swiped.current = false;
+                press(item, i);
               }}
             >
               <Image
@@ -82,31 +95,19 @@ export default function Deck({ items }: { items: DeckItem[] }) {
                 <p className="text-[1.6rem] font-medium leading-tight tracking-[-0.02em]">{item.name}</p>
                 <p className="mt-1 text-[16px]">{item.detail}</p>
               </div>
-            </div>
+              <span
+                className={`absolute right-5 top-5 flex h-13 w-13 items-center justify-center rounded-full bg-white text-bg transition-opacity duration-300 ${
+                  o === 0 ? "" : "opacity-0"
+                }`}
+                aria-hidden="true"
+              >
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  {item.youtubeId ? <path d="M7 4.5l8.5 5.5L7 15.5z" fill="currentColor" /> : <path d="M6 14l8-8M7.5 6H14v6.5" />}
+                </svg>
+              </span>
+            </button>
           );
         })}
-      </div>
-
-      <div className="mx-auto mt-4 flex max-w-[640px] items-end justify-between gap-5 px-6">
-        <div aria-live="polite">
-          <p className="quiet-label">
-            {current.name}, {current.detail.toLowerCase()}
-          </p>
-          <p className="mt-1 text-[1.4rem] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[1.7rem]">{current.title}</p>
-        </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <Arrow label="Previous film" onClick={() => move(-1)} d="M12 4l-6 6 6 6" />
-          <Arrow label="Next film" onClick={() => move(1)} d="M8 4l6 6-6 6" />
-          {current.youtubeId ? (
-            <button type="button" onClick={() => play(current)} className={pill}>
-              Watch<span className="sr-only">: {current.title}</span>
-            </button>
-          ) : (
-            <Link href={current.href ?? "/case-studies"} className={pill}>
-              View<span className="sr-only">: {current.title}</span>
-            </Link>
-          )}
-        </div>
       </div>
 
       <dialog
@@ -140,18 +141,3 @@ export default function Deck({ items }: { items: DeckItem[] }) {
 
 const pill =
   "inline-flex h-12 items-center rounded-full bg-white px-6 text-[16px] font-medium text-bg transition-colors hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream";
-
-function Arrow({ label, onClick, d }: { label: string; onClick: () => void; d: string }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={label}
-      className="hidden h-12 w-12 items-center justify-center rounded-full bg-surface-2 transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-cream sm:flex"
-    >
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d={d} />
-      </svg>
-    </button>
-  );
-}
