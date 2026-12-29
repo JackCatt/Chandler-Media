@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getFeaturedCaseStudies } from "@/lib/case-studies";
 import CaseStudyCard from "../CaseStudyCard";
 import ScrollReveal from "../ScrollReveal";
@@ -10,17 +9,9 @@ export default function Work() {
   return (
     <section className="px-4 py-16 md:px-12 md:py-24">
       <div className="mx-auto max-w-[1200px]">
-        <div className="mb-10 flex px-2 md:px-0 flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <SectionLabel>Selected work</SectionLabel>
-            <h2 className="display text-[2.25rem] sm:text-[2.75rem] md:text-[3rem]">Stories we&rsquo;ve told.</h2>
-          </div>
-          <Link
-            href="/case-studies"
-            className="self-start border-b border-line-strong pb-1 text-[14px] text-text transition-colors duration-200 hover:border-text md:self-auto"
-          >
-            All case studies →
-          </Link>
+        <div className="mb-10 px-2 md:px-0">
+          <SectionLabel>Selected work</SectionLabel>
+          <h2 className="display text-[2.25rem] sm:text-[2.75rem] md:text-[3rem]">Stories we&rsquo;ve told.</h2>
         </div>
         <ul className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
           {studies.map((s, i) => (
