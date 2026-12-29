@@ -371,7 +371,7 @@ export default function HowItWorksPage() {
             <figure className="md:col-span-2">
               <div className="grid grid-cols-2 gap-3 md:grid-cols-[1fr_1.62fr] md:grid-rows-2">
                 {[
-                  { still: "portrait", position: "50% 20%", alt: "A guest smiling in a white armchair, mid-conversation", size: "col-span-2 aspect-[3/2] md:col-span-1 md:col-start-2 md:row-span-2 md:row-start-1", sizes: "(min-width: 768px) 780px, 100vw" },
+                  { still: "kitchen", position: "50% 50%", alt: "A chef pouring oil into a large pan in a bright kitchen", size: "col-span-2 aspect-[3/2] md:col-span-1 md:col-start-2 md:row-span-2 md:row-start-1", sizes: "(min-width: 768px) 780px, 100vw" },
                   { still: "b-roll", position: "80% 70%", alt: "A chef finishing a plate of grilled fish", size: "aspect-square md:aspect-auto", sizes: "(min-width: 768px) 520px, 90vw" },
                   { still: "sign", position: "50% 50%", alt: "The painted sign outside the Red Dog Saloon", size: "aspect-square md:aspect-auto", sizes: "(min-width: 768px) 520px, 90vw" },
                 ].map((r) => (
