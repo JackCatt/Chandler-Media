@@ -82,9 +82,9 @@ function Headline({ className, second = "text-dim", twoLines = true }: { classNa
 
 function Intro({ className }: { className: string }) {
   return (
-    <p className={`max-w-[600px] text-[17px] leading-[1.55] md:text-[19px] ${className}`}>
+    <p className={`max-w-[620px] text-balance text-[17px] leading-[1.55] md:text-[19px] ${className}`}>
       We turn one customer interview into a hero film and a full kit of sales and marketing assets. We
-      handle your customer from first brief to final sign-off.
+      handle your customer from first brief to final sign&#8209;off.
     </p>
   );
 }
