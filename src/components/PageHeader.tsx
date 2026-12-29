@@ -20,7 +20,7 @@ export default function PageHeader({
         <SectionLabel>{label}</SectionLabel>
         <h1 className="display max-w-[900px] text-[2.75rem] sm:text-[3.5rem] md:text-[4.5rem]">{title}</h1>
         {intro && (
-          <p className="mt-6 max-w-[600px] text-[17px] leading-[1.65] text-muted md:text-[19px]">{intro}</p>
+          <p className="mt-6 text-pretty max-w-[600px] text-[17px] leading-[1.65] text-muted md:text-[19px]">{intro}</p>
         )}
         {children}
       </div>
