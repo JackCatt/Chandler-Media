@@ -60,8 +60,8 @@ export default function VideoPlayer({
   };
 
   return (
-    <div className={`rounded-[14px] border border-line-strong bg-surface p-1.5 ${className}`}>
-      <div className={`group/video relative overflow-hidden rounded-[9px] bg-bg ${playing ? "aspect-video" : aspect}`}>
+    <div className={`${className}`}>
+      <div className={`group/video relative overflow-hidden rounded-[28px] md:rounded-[40px] bg-bg ${playing ? "aspect-video" : aspect}`}>
         {playing && youtubeId ? (
           <iframe
             className="absolute inset-0 h-full w-full"
@@ -101,7 +101,7 @@ export default function VideoPlayer({
               aria-hidden="true"
             />
 
-            <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 md:inset-x-6 md:bottom-5">
+            <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 md:inset-x-8 md:bottom-8">
               {youtubeId ? (
                 <button
                   type="button"
@@ -117,11 +117,11 @@ export default function VideoPlayer({
                   <span aria-hidden="true">{cta}</span>
                 </button>
               ) : (
-                <span className="mono-label rounded-full border border-line-strong bg-bg/70 px-3 py-1.5 text-text backdrop-blur-sm">
+                <span className="rounded-full border border-line-strong bg-bg/70 px-3 py-1.5 text-[14px] text-text backdrop-blur-sm">
                   Film coming soon
                 </span>
               )}
-              {meta && <span className="mono-label hidden text-right sm:block">{meta}</span>}
+              {meta && <span className="hidden text-[14px] text-right sm:block">{meta}</span>}
             </div>
 
             {loop && (

@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { nav, site } from "@/lib/site";
 import "./globals.css";
 
-// One family for everything: Geist for text and headlines, Geist Mono for labels.
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// One family for everything, kept tight.
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
   display: "swap",
 });
@@ -40,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
-      className={`${geist.variable} ${geistMono.variable}`}
+      className={interTight.variable}
       suppressHydrationWarning
     >
       <head>

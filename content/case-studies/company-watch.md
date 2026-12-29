@@ -7,6 +7,7 @@ youtubeId: "aGqoYMRGuCw"
 youtubeStart: 0
 # CHECK: this poster is YouTube's thumbnail; swap in a frame you prefer.
 poster: "/case-studies/company-watch.jpg"
+posterPosition: "60% 50%"
 featured: true
 order: 3
 duration: ""

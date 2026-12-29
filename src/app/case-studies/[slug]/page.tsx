@@ -67,7 +67,7 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
           {study.deliverables.map((d) => (
             <li
               key={d}
-              className="rounded-md border border-line-strong px-2.5 py-1 text-[13px] text-muted"
+              className="rounded-full bg-surface-2 px-3 py-1 text-[13px] text-text"
             >
               {d}
             </li>
@@ -80,10 +80,10 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
 
   return (
     <>
-      <section className="grid-bg px-6 pb-16 pt-32 md:px-12 md:pb-20 md:pt-40">
+      <section className="px-6 pb-16 pt-32 md:px-12 md:pb-20 md:pt-40">
         <div className="mx-auto max-w-[1200px]">
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="mono-label flex flex-wrap items-center gap-2">
+            <ol className="quiet-label flex flex-wrap items-center gap-2">
               <li>
                 <Link href="/case-studies" className="transition-colors duration-200 hover:text-text">
                   Case studies
@@ -97,16 +97,16 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
           </nav>
           <h1 className="display max-w-[900px] text-[2.5rem] sm:text-[3.25rem] md:text-[4rem]">{study.title}</h1>
           <p className="mt-6 max-w-[640px] text-[17px] leading-[1.65] text-muted md:text-[19px]">{study.summary}</p>
-          <dl className="mt-10 flex max-w-[720px] flex-wrap gap-px overflow-hidden rounded-xl border border-line bg-line">
+          <dl className="mt-10 flex max-w-[720px] flex-wrap gap-2">
             {facts.map((f) => (
-              <div key={f.label} className="min-w-[140px] flex-1 bg-surface px-5 py-4">
-                <dt className="mono-label">{f.label}</dt>
+              <div key={f.label} className="min-w-[140px] flex-1 rounded-[22px] bg-surface px-5 py-4">
+                <dt className="quiet-label">{f.label}</dt>
                 <dd className="mt-1.5 text-[15px]">{f.value}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="glow-under mt-14 md:mt-16">
+          <div className="mt-14 md:mt-16">
             <VideoPlayer
               youtubeId={study.youtubeId}
               start={study.youtubeStart}
@@ -120,19 +120,17 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
         </div>
       </section>
 
-      <section className="border-t border-line px-6 py-20 md:px-12 md:py-28">
+      <section className="px-6 py-20 md:px-12 md:py-28">
         <div className="mx-auto max-w-[1200px]">
           {blocks.length > 0 && (
           <ol
-            className={`grid gap-px overflow-hidden rounded-[14px] border border-line bg-line ${
+            className={`grid gap-3 ${
               ["", "max-w-[760px]", "md:grid-cols-2", "md:grid-cols-3"][blocks.length]
             }`}
           >
-            {blocks.map((b, i) => (
-              <li key={b.label} className="bg-surface p-7 md:p-8">
-                <h2 className="mono-label mb-4">
-                  <span className="text-accent-soft">{String(i + 1).padStart(2, "0")}</span>
-                  <span aria-hidden="true"> · </span>
+            {blocks.map((b) => (
+              <li key={b.label} className="glass p-7 md:p-8">
+                <h2 className="quiet-label mb-3">
                   {b.label}
                 </h2>
                 <p className="text-[17px] leading-[1.65]">
@@ -184,7 +182,7 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
       </section>
 
       {others.length > 0 && (
-        <section className="border-t border-line px-6 md:px-12 py-20 md:py-28">
+        <section className="px-6 md:px-12 py-20 md:py-28">
           <div className="mx-auto max-w-[1200px]">
             <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div>
@@ -200,7 +198,7 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
                 All case studies →
               </Link>
             </div>
-            <div className="grid gap-14 md:grid-cols-2 md:gap-8">
+            <div className="grid gap-6 md:grid-cols-2">
               {others.map((s, i) => (
                 <ScrollReveal key={s.slug} stagger={i + 1}>
                   <CaseStudyCard study={s} />

@@ -1,12 +1,5 @@
 import type { Metadata } from "next";
-import Hero from "@/components/home/Hero";
-import Logos from "@/components/home/Logos";
-import Spec from "@/components/home/Spec";
-import Work from "@/components/home/Work";
-import Process from "@/components/home/Process";
-import Programmes from "@/components/home/Programmes";
-import Testimonial from "@/components/home/Testimonial";
-import CTABand from "@/components/CTABand";
+import HomePage from "@/components/home/HomePage";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -17,16 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return (
-    <>
-      <Hero />
-      <Logos />
-      <Spec />
-      <Work />
-      <Process />
-      <Programmes />
-      <Testimonial />
-      <CTABand />
-    </>
-  );
+  return <HomePage />;
 }

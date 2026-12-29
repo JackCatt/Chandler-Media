@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { type CaseStudySummary, posterFor } from "@/lib/case-study-shared";
 
-/* A case study card: a 16:10 still, a mono meta row, the title and summary.
-   The title is the link; its ::after stretches over the whole card. */
+/* A case study card: the still fills it, and the words sit in the soft blur at
+   the foot. The title is the link; its ::after stretches over the whole card. */
 export default function CaseStudyCard({
   study,
   large = false,
@@ -16,43 +16,46 @@ export default function CaseStudyCard({
   const poster = posterFor(study);
   const id = `cs-${study.slug}`;
   return (
-    <div className="group relative">
-      <div className={`relative mb-5 overflow-hidden rounded-xl border border-line bg-surface ${large ? "aspect-video" : "aspect-[16/10]"}`}>
-        {poster && (
-          <Image
-            src={poster}
-            alt=""
-            fill
-            sizes={large ? "(min-width: 1200px) 1200px, 100vw" : "(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"}
-            unoptimized={poster.startsWith("http")}
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-          />
-        )}
-        {!study.youtubeId && (
-          <span className="mono-label absolute left-3 top-3 rounded-full border border-line-strong bg-bg/70 px-2.5 py-1 text-text backdrop-blur-sm" aria-hidden="true">
-            Film coming soon
-          </span>
-        )}
+    <div
+      className={`group relative overflow-hidden rounded-[32px] bg-surface md:rounded-[40px] ${
+        large ? "aspect-[4/5] md:aspect-[2/1]" : "aspect-[4/5]"
+      }`}
+    >
+      {poster && (
+        <Image
+          src={poster}
+          alt=""
+          fill
+          sizes={large ? "(min-width: 1200px) 1200px, 180vw" : "(min-width: 768px) 900px, 180vw"}
+          unoptimized={poster.startsWith("http")}
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          style={{ objectPosition: study.posterPosition ?? "50% 30%" }}
+        />
+      )}
+      <div className="photo-blur" />
+      {!study.youtubeId && (
+        <span className="absolute left-5 top-5 rounded-full bg-bg/60 px-3.5 py-1.5 text-[14px] backdrop-blur-md" aria-hidden="true">
+          Film coming soon
+        </span>
+      )}
+      <div className={`absolute inset-x-0 bottom-0 p-7 ${large ? "md:p-10" : ""}`}>
+        <p className="mb-1.5 text-[15px] text-text/80" aria-hidden="true">
+          {study.client}, {study.sectors.join(" and ").toLowerCase()}
+        </p>
+        <H className={`font-semibold leading-[1.12] tracking-[-0.02em] ${large ? "text-[1.6rem] md:text-[2.25rem]" : "text-[1.6rem]"}`}>
+          <Link
+            href={`/case-studies/${study.slug}`}
+            aria-describedby={`${id}-client ${id}-summary`}
+            className="after:absolute after:inset-0 after:rounded-[32px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-cream md:after:rounded-[40px]"
+          >
+            {study.title}
+          </Link>
+          <span id={`${id}-client`} className="sr-only">Client: {study.client}.</span>
+        </H>
+        <p id={`${id}-summary`} className="mt-2 max-w-[560px] text-[15px] leading-[1.45] text-text/80">
+          {study.summary}
+        </p>
       </div>
-
-      <p className="mono-label mb-2.5 flex justify-between gap-4" aria-hidden="true">
-        <span>{study.client}</span>
-        <span className="text-right">{study.sectors.join(" · ")}</span>
-      </p>
-      <H className={`mb-2 font-medium tracking-[-0.02em] ${large ? "text-[1.5rem] md:text-[1.75rem]" : "text-[1.25rem]"}`}>
-        <Link
-          href={`/case-studies/${study.slug}`}
-          aria-describedby={`${id}-client ${id}-summary`}
-          className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-cream"
-        >
-          {study.title}
-          <span className="ml-1.5 inline-block text-muted transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
-        </Link>
-        <span id={`${id}-client`} className="sr-only">Client: {study.client}.</span>
-      </H>
-      <p id={`${id}-summary`} className="max-w-[560px] text-[14px] leading-[1.65] text-muted">
-        {study.summary}
-      </p>
     </div>
   );
 }

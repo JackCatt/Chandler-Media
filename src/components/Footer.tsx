@@ -29,7 +29,7 @@ const columns = allColumns
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line px-6 md:px-12 pt-16 pb-10 md:pt-20">
+    <footer className="px-6 md:px-12 pt-16 pb-32 md:pt-20 md:pb-10">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(var(--cols),1fr)_1.2fr] md:gap-10" style={{ "--cols": columns.length } as React.CSSProperties}>
           <div>
@@ -45,7 +45,7 @@ export default function Footer() {
 
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <p className="mono-label mb-4">
+              <p className="quiet-label mb-4">
                 {col.title}
               </p>
               <ul className="space-y-2.5">
@@ -53,7 +53,7 @@ export default function Footer() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="text-[14px] text-muted hover:text-text transition-colors duration-200"
+                      className="text-[14px] text-text hover:text-text transition-colors duration-200"
                     >
                       {l.label}
                     </Link>
@@ -64,12 +64,12 @@ export default function Footer() {
           ))}
 
           <div>
-            <p className="mono-label mb-4">
+            <p className="quiet-label mb-4">
               Say hello
             </p>
             <a
               href={`mailto:${site.email}`}
-              className="mb-2.5 block text-[14px] text-muted hover:text-text transition-colors duration-200"
+              className="mb-2.5 block text-[14px] text-text hover:text-text transition-colors duration-200"
             >
               {site.email}
             </a>
@@ -77,7 +77,7 @@ export default function Footer() {
               href={site.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[14px] text-muted hover:text-text transition-colors duration-200"
+              className="text-[14px] text-text hover:text-text transition-colors duration-200"
             >
               LinkedIn<span className="sr-only"> (opens in a new tab)</span>
             </a>

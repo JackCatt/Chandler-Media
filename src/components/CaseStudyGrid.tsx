@@ -39,10 +39,10 @@ export function Grid({
         href={href}
         scroll={false}
         aria-current={current ? "page" : undefined}
-        className={`inline-flex h-9 items-center rounded-lg border px-3.5 text-[13px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream ${
+        className={`inline-flex h-9 items-center rounded-full px-4 text-[13px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream ${
           current
-            ? "border-cream bg-cream text-bg"
-            : "border-line-strong text-muted hover:text-text hover:border-white/30"
+            ? "bg-white text-bg"
+            : "bg-surface text-muted hover:text-text hover:bg-surface-2"
         }`}
       >
         {label}
@@ -58,7 +58,7 @@ export function Grid({
             {chip("All", "/case-studies", active === null)}
             {sectors.map((s) => chip(s, `/case-studies?sector=${sectorSlug(s)}`, active === s))}
           </ul>
-          <p className="mono-label" aria-live="polite">
+          <p className="quiet-label" aria-live="polite">
             {shown.length} {shown.length === 1 ? "film" : "films"}
             {active ? ` in ${active}` : ""}
           </p>
@@ -66,7 +66,7 @@ export function Grid({
       )}
 
       {shown.length ? (
-        <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2">
+        <ul className="grid gap-x-6 gap-y-6 md:grid-cols-2">
           {shown.map((s, i) => {
             // With an odd number of films, the first one runs full width so the grid never has a gap.
             const feature = i === 0 && shown.length % 2 === 1;
