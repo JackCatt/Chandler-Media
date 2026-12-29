@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import PhotoBlur from "./PhotoBlur";
 import { type CaseStudySummary, posterFor } from "@/lib/case-study-shared";
 
 /* A case study card: the still fills it, and the words sit in the soft blur at
@@ -14,6 +15,7 @@ export default function CaseStudyCard({
   headingLevel?: "h2" | "h3";
 }) {
   const poster = posterFor(study);
+  const sizes = large ? "(min-width: 1200px) 1200px, 180vw" : "(min-width: 768px) 900px, 180vw";
   const id = `cs-${study.slug}`;
   return (
     <div
@@ -26,13 +28,13 @@ export default function CaseStudyCard({
           src={poster}
           alt=""
           fill
-          sizes={large ? "(min-width: 1200px) 1200px, 180vw" : "(min-width: 768px) 900px, 180vw"}
+          sizes={sizes}
           unoptimized={poster.startsWith("http")}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           style={{ objectPosition: study.posterPosition ?? "50% 30%" }}
         />
       )}
-      <div className="photo-blur" />
+      {poster && <PhotoBlur src={poster} position={study.posterPosition ?? "50% 30%"} sizes={sizes} />}
       {!study.youtubeId && (
         <span className="absolute left-5 top-5 rounded-full bg-bg/60 px-3.5 py-1.5 text-[14px] backdrop-blur-md" aria-hidden="true">
           Film coming soon

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import PhotoBlur from "../PhotoBlur";
 import type { DeckItem } from "@/lib/site";
 
 /*
@@ -76,7 +77,7 @@ export default function Deck({ items }: { items: DeckItem[] }) {
                 className="object-cover"
                 style={{ objectPosition: item.position }}
               />
-              <div className="photo-blur" />
+              <PhotoBlur src={item.still} position={item.position} sizes="900px" />
               <div className="absolute inset-x-4 bottom-8 text-center">
                 <p className="text-[1.6rem] font-medium leading-tight tracking-[-0.02em]">{item.name}</p>
                 <p className="mt-1 text-[16px]">{item.detail}</p>

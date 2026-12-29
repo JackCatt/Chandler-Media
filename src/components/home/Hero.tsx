@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
 import Button from "../Button";
+import PhotoBlur from "../PhotoBlur";
 import Deck from "./Deck";
 
 /* Three ideas to compare. Keep the one Jack picks and delete the others,
@@ -40,7 +41,7 @@ function Split() {
           ].map(({ item, cls }) => (
             <div key={item.still} className={`absolute aspect-[0.704] overflow-hidden rounded-[40px] ${cls}`}>
               <Image src={item.still} alt="" fill sizes="900px" className="object-cover" style={{ objectPosition: item.position }} />
-              <div className="photo-blur" />
+              <PhotoBlur src={item.still} position={item.position} sizes="900px" />
               <div className="absolute inset-x-4 bottom-9 text-center">
                 <p className="text-[1.6rem] font-medium leading-tight tracking-[-0.02em]">{item.name}</p>
                 <p className="mt-1 text-[16px]">{item.detail}</p>
