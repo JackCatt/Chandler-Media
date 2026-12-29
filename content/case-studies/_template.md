@@ -3,6 +3,7 @@ title: "Short headline for the story"
 client: "Client name"
 sectors: ["Fintech"]
 summary: "One or two sentences for the case study card."
+vimeo: ""            # the Vimeo link (used ahead of YouTube)
 youtubeId: ""        # the part after watch?v= in the YouTube link
 youtubeStart: 0      # seconds to skip at the start, usually 0
 poster: "/case-studies/client-name.jpg"

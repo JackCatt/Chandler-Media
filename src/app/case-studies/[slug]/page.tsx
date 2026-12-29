@@ -108,8 +108,9 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
 
           <div className="mt-14 md:mt-16">
             <VideoPlayer
+              vimeo={study.vimeo}
               youtubeId={study.youtubeId}
-              start={study.youtubeStart}
+              start={study.vimeo ? 0 : study.youtubeStart}
               title={`${study.client}: ${study.title}`}
               poster={posterFor(study)}
               preload

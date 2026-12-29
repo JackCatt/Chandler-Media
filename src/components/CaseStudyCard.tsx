@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import PhotoBlur from "./PhotoBlur";
+import { hasFilm } from "@/lib/film";
 import { type CaseStudySummary, posterFor } from "@/lib/case-study-shared";
 
 /* A case study card: the still fills it, and the words sit in the soft blur at
@@ -35,7 +36,7 @@ export default function CaseStudyCard({
         />
       )}
       {poster && <PhotoBlur src={poster} position={study.posterPosition ?? "50% 30%"} sizes={sizes} />}
-      {!study.youtubeId && (
+      {!hasFilm(study) && (
         <span className="absolute left-5 top-5 rounded-full bg-bg/60 px-3.5 py-1.5 text-[14px] backdrop-blur-md" aria-hidden="true">
           Film coming soon
         </span>

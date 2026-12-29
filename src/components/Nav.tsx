@@ -11,7 +11,7 @@ const tabs = [
   { href: "/", label: "Home", icon: "M4 11l8-7 8 7v9h-5v-6H9v6H4z" },
   { href: "/case-studies", label: "Work", icon: "M4 5h16v14H4zM10 9l5 3-5 3z" },
   { href: "/#kit", label: "The kit", icon: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" },
-  { href: "/#how-it-works", label: "Process", icon: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" },
+  { href: "/how-it-works", label: "Process", icon: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" },
 ];
 
 /*

@@ -37,6 +37,7 @@ function load(file: string): CaseStudy {
     client: data.client,
     sectors: sectors as Sector[],
     summary: data.summary,
+    vimeo: data.vimeo ? String(data.vimeo) : undefined,
     youtubeId: data.youtubeId || undefined,
     youtubeStart: data.youtubeStart ?? 0,
     poster: data.poster || undefined,

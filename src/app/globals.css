@@ -283,3 +283,18 @@ body {
   line-height: 1.45;
   color: var(--text);
 }
+
+/* Fabric swatches on the "What to wear" panel of /how-it-works. */
+.swatch-stripe { background: repeating-linear-gradient(90deg, #f4f1ea 0 2px, #33405a 2px 4px); }
+.swatch-check {
+  background:
+    repeating-linear-gradient(0deg, rgba(40, 40, 40, 0.75) 0 3px, transparent 3px 7px),
+    repeating-linear-gradient(90deg, rgba(40, 40, 40, 0.75) 0 3px, transparent 3px 7px),
+    #e9e4da;
+}
+.swatch-print {
+  background:
+    radial-gradient(circle at 30% 30%, #f1dfc8 0 5px, transparent 6px) 0 0 / 19px 19px,
+    radial-gradient(circle at 70% 65%, #a9453b 0 4px, transparent 5px) 0 0 / 15px 17px,
+    #23303a;
+}
