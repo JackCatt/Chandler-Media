@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 /* The wording follows the client guide, "Your case study, start to finish". */
 
 const phases = [
-  { href: "#before", name: "Before", title: "Plan it", desc: "A call, the questions, and a date in the diary.", still: "room", position: "40% 50%" },
-  { href: "#shoot", name: "On the day", title: "Film it", desc: "Interview, product and b-roll, all in one visit.", still: "interview", position: "68% 50%" },
+  { href: "#before", name: "Before", title: "Plan it", desc: "A call, the questions, and a date in the diary.", still: "skyline", position: "50% 50%" },
+  { href: "#shoot", name: "On the day", title: "Film it", desc: "Interview, product and b-roll, all in one visit.", still: "founder", position: "50% 0%" },
   { href: "#after", name: "After", title: "Finish it", desc: "First draft within two weeks, then your notes.", still: "b-roll", position: "52% 50%" },
 ];
 
@@ -48,7 +48,7 @@ const wear = {
 const scenes = [
   { title: "The interview", desc: "Two cameras, one relaxed conversation. They talk to the person next to the camera, never down the lens.", still: "interview", position: "68% 50%", alt: "A customer being interviewed in front of warm, softly lit shelves" },
   { title: "The product", desc: "Shown where it’s really used, by the people who use it.", still: "product", position: "28% 50%", alt: "A restaurant manager using a tablet with a guest in a garden" },
-  { title: "The b-roll", desc: "Hands, movement, a room at work. The best of it is usually the thing nobody staged.", still: "b-roll", position: "52% 50%", alt: "A chef spooning sauce over a plate of food" },
+  { title: "The b-roll", desc: "Hands, movement, a room at work. The best of it is usually the thing nobody staged.", still: "event", position: "50% 50%", alt: "Guests deep in conversation at a busy event" },
 ];
 
 /* Hours are used for the widths, so the blocks are to scale. */
@@ -78,9 +78,10 @@ const needs = [
 const src = (name: string) => `/stills/process/${name}.jpg`;
 const h2 = "display text-[2.25rem] sm:text-[2.75rem] md:text-[3.5rem]";
 const h3 = "text-[1.25rem] font-medium leading-tight tracking-[-0.02em]";
-const body = "text-[15px] leading-[1.5] text-muted";
+const body = "text-pretty text-[15px] leading-[1.5] text-muted";
 const section = "scroll-mt-20 px-4 py-14 md:px-12 md:py-20";
-const cardSizes = "(min-width: 1200px) 390px, (min-width: 768px) 33vw, 94vw";
+// Bigger than the cards themselves: the wide stills are cropped, so more of the file is needed.
+const cardSizes = "(min-width: 768px) 900px, 130vw";
 
 function OwnerTag({ owner }: { owner: Owner }) {
   const look = owner === "You" ? "bg-cream text-dark" : "bg-surface-2 text-text";
@@ -108,7 +109,7 @@ export default function HowItWorksPage() {
             <li key={p.href}>
               <a
                 href={p.href}
-                className="grow-card relative block aspect-[5/4] overflow-hidden rounded-[32px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream md:aspect-[4/5]"
+                className="grow-card relative block aspect-square overflow-hidden rounded-[32px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream md:aspect-[2/3] lg:aspect-[4/5]"
               >
                 <Still name={p.still} position={p.position} sizes={cardSizes} />
                 <PhotoBlur src={src(p.still)} position={p.position} sizes={cardSizes} />
@@ -195,8 +196,8 @@ export default function HowItWorksPage() {
         <div className="mx-auto max-w-[1200px]">
           <div className="px-2 md:px-0">
             <SectionLabel>2. On the day</SectionLabel>
-            <h2 className={`${h2} max-w-[820px]`}>
-              Three scenes, one visit. <span className="text-dim">Their day carries on as normal.</span>
+            <h2 className={`${h2} max-w-[900px]`}>
+              Three scenes, one visit. <span className="text-dim lg:block">Their day carries on as normal.</span>
             </h2>
           </div>
           <ul className="mt-10 grid gap-3 md:grid-cols-3 md:gap-4">
@@ -205,8 +206,8 @@ export default function HowItWorksPage() {
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[28px]">
                   <Still name={s.still} alt={s.alt} position={s.position} sizes={cardSizes} />
                 </div>
-                <h3 className={`mt-5 px-2 ${h3}`}>{s.title}</h3>
-                <p className={`mb-5 mt-1.5 px-2 md:mb-0 ${body}`}>{s.desc}</p>
+                <h3 className={`mt-5 px-2 md:px-0 ${h3}`}>{s.title}</h3>
+                <p className={`mb-5 mt-1.5 px-2 md:mb-0 md:px-0 ${body}`}>{s.desc}</p>
               </ScrollReveal>
             ))}
           </ul>
@@ -220,17 +221,15 @@ export default function HowItWorksPage() {
                 <Check note="half a day, or 9am to mid-afternoon?" />
               </p>
             </div>
-            <ol className="mt-6 grid gap-2 md:grid-cols-[1fr_1fr_2fr_2fr]">
+            <ol className="mt-6 grid gap-2 md:grid-cols-2 lg:grid-cols-[1fr_1fr_2fr_2fr]">
               {day.map((d) => {
                 const main = d.title === "Interview";
                 return (
                   <li
                     key={d.time}
-                    className={`flex gap-5 rounded-[24px] p-5 md:min-h-[230px] md:flex-col md:justify-between md:gap-0 ${
-                      d.hours > 1 ? "min-h-[150px]" : ""
-                    } ${main ? "bg-cream text-dark" : "bg-surface"}`}
+                    className={`flex gap-5 rounded-[24px] p-5 lg:min-h-[230px] lg:flex-col lg:justify-between lg:gap-0 ${main ? "bg-cream text-dark" : "bg-surface"}`}
                   >
-                    <p className="w-[72px] shrink-0 text-[1.5rem] font-medium leading-none tracking-[-0.03em] md:w-auto md:text-[1.75rem]">{d.time}</p>
+                    <p className="w-[72px] shrink-0 text-[1.5rem] font-medium leading-none tracking-[-0.03em] lg:w-auto lg:text-[1.75rem]">{d.time}</p>
                     <div>
                       <h4 className="text-[17px] font-medium leading-tight">{d.title}</h4>
                       <p className={`mt-1.5 max-w-[320px] text-[14px] leading-[1.45] ${main ? "text-dark/75" : "text-muted"}`}>{d.desc}</p>
@@ -246,10 +245,16 @@ export default function HowItWorksPage() {
             <h3 className="display px-2 text-[1.75rem] md:px-0 md:text-[2.25rem]">Why we use two cameras</h3>
             <div className="mt-6 grid gap-x-4 gap-y-7 md:grid-cols-2">
               <figure className="md:col-span-2">
-                <div className="relative aspect-[1760/762] overflow-hidden rounded-[20px] md:rounded-[28px]">
-                  <Still name="wide" alt="Wide shot of an interview in a restaurant, with the speaker’s name in the space on the left" sizes="(min-width: 1200px) 1200px, 96vw" />
+                <div className="relative aspect-[1294/726] overflow-hidden rounded-[20px] md:rounded-[28px]">
+                  <Still name="wide-full" alt="Wide shot of an interview in a restaurant, with empty space to the left of the speaker" sizes="(min-width: 1200px) 1200px, 96vw" />
+                  <span
+                    className="absolute left-[4%] top-[34%] flex h-[24%] w-[36%] items-center justify-center rounded-[14px] border-2 border-dashed border-white/70 text-[13px] font-medium md:text-[17px]"
+                    aria-hidden="true"
+                  >
+                    Room for titles
+                  </span>
                 </div>
-                <figcaption className={`mt-3 px-2 ${body}`}>
+                <figcaption className={`mt-3 px-2 md:px-0 ${body}`}>
                   <span className="text-text">Wide.</span> Space on one side, so names and titles have somewhere to sit.
                 </figcaption>
               </figure>
@@ -257,19 +262,19 @@ export default function HowItWorksPage() {
                 <div className="relative aspect-video overflow-hidden rounded-[20px] md:rounded-[28px]">
                   <Still name="close" alt="Close-up of the same person mid-interview" sizes="(min-width: 768px) 590px, 96vw" />
                 </div>
-                <figcaption className={`mt-3 px-2 ${body}`}>
+                <figcaption className={`mt-3 px-2 md:px-0 ${body}`}>
                   <span className="text-text">Close.</span> The same moment, nearer in. Cutting between the two keeps it moving.
                 </figcaption>
               </figure>
               <figure>
                 <div className="relative aspect-video overflow-hidden rounded-[20px] md:rounded-[28px]">
-                  <Still name="interview" alt="An interview shot with a tall phone-shaped frame marked around the speaker" sizes="(min-width: 768px) 590px, 96vw" />
+                  <Still name="vertical-frame" alt="The same wide shot with a tall phone-shaped frame marked around the speaker" sizes="(min-width: 768px) 590px, 96vw" />
                   <span
-                    className="absolute inset-y-[4%] left-[46%] aspect-[9/16] rounded-[14px] border-2 border-white shadow-[0_0_0_999px_rgba(10,7,9,0.62)]"
+                    className="absolute inset-y-[4%] left-[47%] aspect-[9/16] rounded-[14px] border-2 border-white shadow-[0_0_0_999px_rgba(10,7,9,0.62)]"
                     aria-hidden="true"
                   />
                 </div>
-                <figcaption className={`mt-3 px-2 ${body}`}>
+                <figcaption className={`mt-3 px-2 md:px-0 ${body}`}>
                   <span className="text-text">Vertical.</span> We leave room to reframe, so the phone version is cut from the original footage.
                 </figcaption>
               </figure>
@@ -287,8 +292,8 @@ export default function HowItWorksPage() {
         <div className="mx-auto max-w-[1200px]">
           <div className="px-2 md:px-0">
             <SectionLabel>3. After the shoot</SectionLabel>
-            <h2 className={`${h2} max-w-[820px]`}>
-              First draft within two weeks. <span className="text-dim">Then it&rsquo;s your turn.</span>
+            <h2 className={`${h2} max-w-[900px]`}>
+              First draft within two weeks. <span className="text-dim lg:block">Then it&rsquo;s your turn.</span>
             </h2>
           </div>
           <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -304,7 +309,7 @@ export default function HowItWorksPage() {
               </ScrollReveal>
             ))}
           </ol>
-          <p className={`mt-5 px-2 ${body}`}>
+          <p className={`mt-5 px-2 md:px-0 ${body}`}>
             Your footage is checked and backed up, and drafts, assets and final files all live in one shared Dropbox folder.
           </p>
         </div>
@@ -322,12 +327,12 @@ export default function HowItWorksPage() {
               One shoot. <span className="text-dim">All of this.</span>
             </h2>
           </div>
-          <div className="mt-10 grid gap-x-4 gap-y-9 lg:grid-cols-[1.62fr_1fr]">
+          <div className="mt-10 grid gap-x-4 gap-y-9 md:grid-cols-[1.62fr_1fr]">
             <figure>
               <div className="relative aspect-video overflow-hidden rounded-[24px]">
-                <Still name="hero" alt="A subtitled frame from a finished customer film" sizes="(min-width: 1024px) 740px, 96vw" />
+                <Still name="finished-film" alt="A frame from a finished customer film, with the founder’s name and subtitles on screen" sizes="(min-width: 768px) 740px, 96vw" />
               </div>
-              <figcaption className="mt-4 px-2">
+              <figcaption className="mt-4 px-2 md:px-0">
                 <h3 className={h3}>Hero film</h3>
                 <p className={`mt-1 ${body}`}>Widescreen, for your website and social. Usually up to three minutes.</p>
               </figcaption>
@@ -335,33 +340,36 @@ export default function HowItWorksPage() {
             <figure className="flex flex-col">
               <div className="grid flex-1 grid-cols-2 gap-3">
                 {[
-                  { still: "close", position: "50% 50%" },
-                  { still: "b-roll", position: "56% 50%" },
+                  { still: "reel", position: "50% 50%", line: "integrate nicely together." },
+                  { still: "reel-two", position: "38% 50%", line: "the obvious move was setting up" },
                 ].map((r) => (
-                  <div key={r.still} className="relative aspect-[9/16] overflow-hidden rounded-[24px] lg:aspect-auto">
-                    <Still name={r.still} position={r.position} sizes="(min-width: 1024px) 225px, 48vw" />
+                  <div key={r.still} className="relative aspect-[9/16] overflow-hidden rounded-[24px] md:aspect-auto">
+                    <Still name={r.still} position={r.position} sizes="(min-width: 768px) 450px, 60vw" />
+                    <span className="absolute inset-x-[8%] bottom-[8%] text-balance text-center text-[13px] font-semibold leading-[1.45] lg:text-[16px]" aria-hidden="true">
+                      <span className="box-decoration-clone rounded-[4px] bg-black/50 px-1.5 py-0.5">{r.line}</span>
+                    </span>
                   </div>
                 ))}
               </div>
-              <figcaption className="mt-4 px-2">
+              <figcaption className="mt-4 px-2 md:px-0">
                 <h3 className={h3}>Vertical reels</h3>
                 <p className={`mt-1 ${body}`}>Around 30 seconds each, with subtitles built in.</p>
               </figcaption>
             </figure>
-            <figure className="lg:col-span-2">
+            <figure className="md:col-span-2">
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                 {[
-                  { still: "room", position: "50% 50%" },
+                  { still: "empty-room", position: "50% 50%" },
                   { still: "b-roll", position: "80% 50%" },
-                  { still: "wide", position: "82% 50%" },
+                  { still: "close", position: "50% 50%" },
                   { still: "product", position: "20% 50%" },
                 ].map((r) => (
                   <div key={r.still} className="relative aspect-[3/2] overflow-hidden rounded-[20px]">
-                    <Still name={r.still} position={r.position} sizes="(min-width: 768px) 290px, 48vw" />
+                    <Still name={r.still} position={r.position} sizes="(min-width: 768px) 420px, 70vw" />
                   </div>
                 ))}
               </div>
-              <figcaption className="mt-4 px-2">
+              <figcaption className="mt-4 px-2 md:px-0">
                 <h3 className={h3}>15 to 20 graded stills</h3>
                 <p className={`mt-1 ${body}`}>
                   Portraits, product and the space, at full resolution. We keep the whole project on file too, so the edit can be reopened.
