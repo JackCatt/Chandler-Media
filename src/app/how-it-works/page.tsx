@@ -47,7 +47,7 @@ const wear = {
 
 const scenes = [
   { title: "The interview", desc: "Two cameras, one relaxed conversation. They talk to the person next to the camera, never down the lens.", still: "interview", position: "68% 50%", alt: "A customer being interviewed in front of warm, softly lit shelves" },
-  { title: "The product", desc: "Shown where it’s really used, by the people who use it.", still: "product", position: "28% 50%", alt: "A restaurant manager using a tablet with a guest in a garden" },
+  { title: "The product", desc: "Shown where it’s really used, by the people who use it.", still: "till", position: "50% 50%", alt: "A hand tapping an order into a restaurant till screen" },
   { title: "The b-roll", desc: "Hands, movement, a room at work. The best of it is usually the thing nobody staged.", still: "event", position: "50% 50%", alt: "Guests deep in conversation at a busy event" },
 ];
 
@@ -357,15 +357,14 @@ export default function HowItWorksPage() {
               </figcaption>
             </figure>
             <figure className="md:col-span-2">
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-[1fr_1.62fr] md:grid-rows-2">
                 {[
-                  { still: "empty-room", position: "50% 50%" },
-                  { still: "b-roll", position: "80% 50%" },
-                  { still: "close", position: "50% 50%" },
-                  { still: "product", position: "20% 50%" },
+                  { still: "portrait", position: "50% 20%", alt: "A guest smiling in a white armchair, mid-conversation", size: "col-span-2 aspect-[3/2] md:col-span-1 md:col-start-2 md:row-span-2 md:row-start-1", sizes: "(min-width: 768px) 780px, 100vw" },
+                  { still: "b-roll", position: "80% 70%", alt: "A chef finishing a plate of grilled fish", size: "aspect-square md:aspect-auto", sizes: "(min-width: 768px) 520px, 90vw" },
+                  { still: "sign", position: "50% 50%", alt: "The painted sign outside the Red Dog Saloon", size: "aspect-square md:aspect-auto", sizes: "(min-width: 768px) 520px, 90vw" },
                 ].map((r) => (
-                  <div key={r.still} className="relative aspect-[3/2] overflow-hidden rounded-[20px]">
-                    <Still name={r.still} position={r.position} sizes="(min-width: 768px) 420px, 70vw" />
+                  <div key={r.still} className={`relative overflow-hidden rounded-[24px] ${r.size}`}>
+                    <Still name={r.still} alt={r.alt} position={r.position} sizes={r.sizes} />
                   </div>
                 ))}
               </div>
