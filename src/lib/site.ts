@@ -41,8 +41,7 @@ export const site = {
     middle. "position" is which part of the still to keep in the tall crop.
   */
   deck: [
-    { still: "/stills/showreel.jpg", position: "70% 50%", name: "Chandler Media", detail: "Showreel", title: "Real customers, telling their own stories.", youtubeId: "BzWvN3N8Yjg", start: 11 },
-    { still: "/stills/lightspeed.jpg", position: "80% 50%", name: "Lightspeed", detail: "Fintech and payments", title: "A Lightspeed customer story", vimeo: "1258646774" },
+    { still: "/stills/showreel.jpg", position: "70% 50%", name: "Lightspeed", detail: "Fintech and payments", title: "Real customers, telling their own stories.", youtubeId: "BzWvN3N8Yjg", start: 11 },
     { still: "/stills/tenzo.jpg", position: "18% 50%", name: "Tenzo", detail: "Restaurant analytics", title: "Tenzo on film", vimeo: "1258648793" },
     // CHECK: this file is named "main draft 03" on Vimeo. Is it the final version?
     { still: "/stills/foodop.jpg", position: "50% 50%", name: "FoodOp", detail: "Food tech", title: "An introduction to FoodOp", vimeo: "1258646583" },
