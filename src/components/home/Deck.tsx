@@ -4,11 +4,12 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import PhotoBlur from "../PhotoBlur";
+import { hasFilm, playerUrl } from "@/lib/film";
 import type { DeckItem } from "@/lib/site";
 
 /*
   The fanned deck of film cards. Swipe or use the arrow keys to look through them.
-  Pressing any card plays its film straight away (YouTube only loads then), or
+  Pressing any card plays its film straight away (the player only loads then), or
   opens its case study if the film isn't online yet.
 */
 export default function Deck({ items }: { items: DeckItem[] }) {
@@ -35,7 +36,7 @@ export default function Deck({ items }: { items: DeckItem[] }) {
   const press = (item: DeckItem, i: number) => {
     if (swiped.current) return;
     setActive(i);
-    if (item.youtubeId) play(item);
+    if (hasFilm(item)) play(item);
     else router.push(item.href ?? "/case-studies");
   };
 
@@ -72,7 +73,7 @@ export default function Deck({ items }: { items: DeckItem[] }) {
               key={item.still}
               className="deck-card cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-cream"
               data-active={o === 0}
-              aria-label={`${item.youtubeId ? "Watch" : "View case study"}: ${item.name}, ${item.detail}`}
+              aria-label={`${hasFilm(item) ? "Watch" : "View case study"}: ${item.name}, ${item.detail}`}
               style={{ "--o": o, "--a": Math.abs(o), zIndex: 5 - Math.abs(o) } as React.CSSProperties}
               onClick={(e) => {
                 // Keyboard presses never follow a swipe.
@@ -100,7 +101,7 @@ export default function Deck({ items }: { items: DeckItem[] }) {
                 aria-hidden="true"
               >
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  {item.youtubeId ? <path d="M7 4.5l8.5 5.5L7 15.5z" fill="currentColor" /> : <path d="M6 14l8-8M7.5 6H14v6.5" />}
+                  {hasFilm(item) ? <path d="M7 4.5l8.5 5.5L7 15.5z" fill="currentColor" /> : <path d="M6 14l8-8M7.5 6H14v6.5" />}
                 </svg>
               </span>
             </button>
@@ -119,7 +120,7 @@ export default function Deck({ items }: { items: DeckItem[] }) {
           <>
             <iframe
               className="block aspect-video w-full"
-              src={`https://www.youtube-nocookie.com/embed/${film.youtubeId}?autoplay=1&rel=0&playsinline=1&start=${film.start ?? 0}`}
+              src={playerUrl(film)}
               title={film.title}
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               allowFullScreen

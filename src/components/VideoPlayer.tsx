@@ -2,16 +2,18 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { playerUrl } from "@/lib/film";
 
 /*
-  A framed, click-to-play YouTube film. Only the poster loads with the page;
-  YouTube's player (and its cookies) loads once someone presses play.
+  A framed, click-to-play film (Vimeo or YouTube). Only the poster loads with the page;
+  the player (and any cookies) loads once someone presses play.
 
   Optional `loop`: a short silent MP4 that plays behind the play button until
   the film is started. It never autoplays for people who prefer reduced motion,
   and has its own pause button.
 */
 export default function VideoPlayer({
+  vimeo,
   youtubeId,
   start = 0,
   title,
@@ -24,6 +26,7 @@ export default function VideoPlayer({
   aspect = "aspect-video",
   className = "",
 }: {
+  vimeo?: string;
   youtubeId?: string;
   start?: number;
   title: string;
@@ -37,6 +40,7 @@ export default function VideoPlayer({
   aspect?: string;
   className?: string;
 }) {
+  const player = playerUrl({ vimeo, youtubeId, start });
   const [playing, setPlaying] = useState(false);
   const [loopPaused, setLoopPaused] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
@@ -62,10 +66,10 @@ export default function VideoPlayer({
   return (
     <div className={`${className}`}>
       <div className={`group/video relative overflow-hidden rounded-[28px] md:rounded-[40px] bg-bg ${playing ? "aspect-video" : aspect}`}>
-        {playing && youtubeId ? (
+        {playing && player ? (
           <iframe
             className="absolute inset-0 h-full w-full"
-            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&start=${start}`}
+            src={player}
             title={title}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
@@ -102,7 +106,7 @@ export default function VideoPlayer({
             />
 
             <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 md:inset-x-8 md:bottom-8">
-              {youtubeId ? (
+              {player ? (
                 <button
                   type="button"
                   onClick={() => setPlaying(true)}

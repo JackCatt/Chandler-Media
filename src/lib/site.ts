@@ -3,16 +3,15 @@
   not in the page components. Anything marked CHECK still needs confirming.
 */
 
-export type DeckItem = {
+import type { Film } from "./film";
+
+export type DeckItem = Film & {
   still: string;
   position: string;
   name: string;
   detail: string;
   title: string;
-  /** Plays the film in place... */
-  youtubeId?: string;
-  start?: number;
-  /** ...or links to the case study instead. */
+  /** Where to go if there is no film to play yet. */
   href?: string;
 };
 
@@ -43,10 +42,13 @@ export const site = {
   */
   deck: [
     { still: "/stills/showreel.jpg", position: "70% 50%", name: "Chandler Media", detail: "Showreel", title: "Real customers, telling their own stories.", youtubeId: "BzWvN3N8Yjg", start: 11 },
-    { still: "/stills/lightspeed.jpg", position: "80% 50%", name: "Lightspeed", detail: "Fintech and payments", title: "A Lightspeed customer story", youtubeId: "aAFTsUskkqk", start: 2 },
-    { still: "/stills/lightspeed-location.jpg", position: "56% 50%", name: "Lightspeed", detail: "On location", title: "A Lightspeed customer story", youtubeId: "aAFTsUskkqk", start: 2 },
-    { still: "/stills/maven.jpg", position: "36% 50%", name: "Maven", detail: "Investment", title: "Putting investment to work", href: "/case-studies/maven" },
+    { still: "/stills/lightspeed.jpg", position: "80% 50%", name: "Lightspeed", detail: "Fintech and payments", title: "A Lightspeed customer story", vimeo: "1258646774" },
+    { still: "/stills/tenzo.jpg", position: "18% 50%", name: "Tenzo", detail: "Restaurant analytics", title: "Tenzo on film", vimeo: "1258648793" },
+    // CHECK: this file is named "main draft 03" on Vimeo. Is it the final version?
+    { still: "/stills/foodop.jpg", position: "50% 50%", name: "FoodOp", detail: "Food tech", title: "An introduction to FoodOp", vimeo: "1258646583" },
     { still: "/stills/company-watch.jpg", position: "58% 50%", name: "Company Watch", detail: "Financial services", title: "Thought leadership on film", youtubeId: "aGqoYMRGuCw", start: 0 },
+    { still: "/stills/red-dog.jpg", position: "50% 50%", name: "Lightspeed", detail: "Red Dog Saloon", title: "Lightspeed at Red Dog Saloon", vimeo: "1258646103" },
+    { still: "/stills/maven.jpg", position: "36% 50%", name: "Maven", detail: "Investment", title: "Putting investment to work", vimeo: "1258646599" },
   ] as DeckItem[],
 };
 

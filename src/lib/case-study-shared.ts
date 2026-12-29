@@ -22,6 +22,8 @@ export type CaseStudy = {
   client: string;
   sectors: Sector[];
   summary: string;
+  /** Vimeo link or number. Used ahead of YouTube if both are set. */
+  vimeo?: string;
   youtubeId?: string;
   youtubeStart?: number;
   poster?: string;
