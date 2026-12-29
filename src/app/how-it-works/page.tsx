@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const phases = [
   { href: "#before", name: "Before", title: "Plan it", desc: "A call, the questions, and a date in the diary.", still: "skyline", position: "50% 50%" },
-  { href: "#shoot", name: "On the day", title: "Film it", desc: "Interview, product and b-roll, all in one visit.", still: "founder", position: "50% 0%" },
+  { href: "#shoot", name: "On the day", title: "Film it", desc: "Interview, product and b-roll, all in one visit.", still: "on-set", position: "50% 15%" },
   { href: "#after", name: "After", title: "Finish it", desc: "First draft within two weeks, then your notes.", still: "b-roll", position: "52% 50%" },
 ];
 
@@ -113,7 +113,7 @@ export default function HowItWorksPage() {
               >
                 <Still name={p.still} position={p.position} sizes={cardSizes} />
                 <PhotoBlur src={src(p.still)} position={p.position} sizes={cardSizes} />
-                <span className="absolute left-5 top-5 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[17px] font-medium text-bg" aria-hidden="true">
+                <span className="absolute right-5 top-5 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[17px] font-medium text-bg" aria-hidden="true">
                   {i + 1}
                 </span>
                 <span className="absolute inset-x-0 bottom-0 block p-6">
