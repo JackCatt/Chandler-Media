@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import ApprovalMockup from "@/components/ApprovalMockup";
 import CTABand from "@/components/CTABand";
 import Check from "@/components/Check";
 import PageHeader from "@/components/PageHeader";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 const phases = [
   { href: "#before", name: "Before", title: "Plan it", desc: "A call, the questions, and a date in the diary.", still: "skyline", position: "50% 50%" },
   { href: "#shoot", name: "On the day", title: "Film it", desc: "Interview, product and b-roll, all in one visit.", still: "on-set", position: "50% 15%" },
-  { href: "#after", name: "After", title: "Finish it", desc: "First draft within two weeks, then your notes.", still: "b-roll", position: "52% 50%" },
+  { href: "#after", name: "After", title: "Finish it", desc: "First draft within two weeks, then your notes.", still: "sign-off", position: "50% 35%" },
 ];
 
 type Owner = "You" | "Us" | "Together";
@@ -312,6 +313,17 @@ export default function HowItWorksPage() {
           <p className={`mt-5 px-2 md:px-0 ${body}`}>
             Your footage is checked and backed up, and drafts, assets and final files all live in one shared Dropbox folder.
           </p>
+
+          <figure className="mt-12 md:mt-16">
+            <h3 className="display px-2 text-[1.75rem] md:px-0 md:text-[2.25rem]">Signing off should be easy</h3>
+            <div className="mt-6">
+              <ApprovalMockup />
+            </div>
+            <figcaption className={`mt-3 px-2 md:px-0 ${body}`}>
+              A first look at the client dashboard we&rsquo;re building.
+              <Check note="clients can't use this yet; happy to mention it?" />
+            </figcaption>
+          </figure>
         </div>
       </section>
 
