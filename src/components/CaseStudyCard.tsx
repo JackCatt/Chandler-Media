@@ -19,7 +19,7 @@ export default function CaseStudyCard({
   const id = `cs-${study.slug}`;
   return (
     <div
-      className={`group relative overflow-hidden rounded-[32px] bg-surface md:rounded-[40px] ${
+      className={`${large ? "" : "grow-card"} group relative overflow-hidden rounded-[32px] bg-surface md:rounded-[40px] ${
         large ? "aspect-[4/5] md:aspect-[2/1]" : "aspect-[4/5]"
       }`}
     >
