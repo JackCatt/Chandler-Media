@@ -44,7 +44,7 @@ export const site = {
   deck: [
     { still: "/stills/showreel.jpg", position: "70% 50%", name: "Chandler Media", detail: "Showreel", title: "Real customers, telling their own stories.", youtubeId: "BzWvN3N8Yjg", start: 11 },
     { still: "/stills/lightspeed.jpg", position: "80% 50%", name: "Lightspeed", detail: "Fintech and payments", title: "A Lightspeed customer story", youtubeId: "aAFTsUskkqk", start: 2 },
-    { still: "/stills/lightspeed-location.jpg", position: "56% 50%", name: "Lightspeed", detail: "On location", title: "A Lightspeed customer story", href: "/case-studies/lightspeed" },
+    { still: "/stills/lightspeed-location.jpg", position: "56% 50%", name: "Lightspeed", detail: "On location", title: "A Lightspeed customer story", youtubeId: "aAFTsUskkqk", start: 2 },
     { still: "/stills/maven.jpg", position: "36% 50%", name: "Maven", detail: "Investment", title: "Putting investment to work", href: "/case-studies/maven" },
     { still: "/stills/company-watch.jpg", position: "58% 50%", name: "Company Watch", detail: "Financial services", title: "Thought leadership on film", youtubeId: "aGqoYMRGuCw", start: 0 },
   ] as DeckItem[],

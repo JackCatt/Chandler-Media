@@ -7,9 +7,9 @@ import PhotoBlur from "../PhotoBlur";
 import type { DeckItem } from "@/lib/site";
 
 /*
-  The fanned deck of film cards. Swipe, use the arrow keys, or press a side card
-  to bring it to the middle. Pressing the middle card plays its film (YouTube only
-  loads then), or opens its case study if the film isn't online yet.
+  The fanned deck of film cards. Swipe or use the arrow keys to look through them.
+  Pressing any card plays its film straight away (YouTube only loads then), or
+  opens its case study if the film isn't online yet.
 */
 export default function Deck({ items }: { items: DeckItem[] }) {
   const [active, setActive] = useState(0);
@@ -34,8 +34,8 @@ export default function Deck({ items }: { items: DeckItem[] }) {
 
   const press = (item: DeckItem, i: number) => {
     if (swiped.current) return;
-    if (i !== active) setActive(i);
-    else if (item.youtubeId) play(item);
+    setActive(i);
+    if (item.youtubeId) play(item);
     else router.push(item.href ?? "/case-studies");
   };
 
@@ -72,7 +72,7 @@ export default function Deck({ items }: { items: DeckItem[] }) {
               key={item.still}
               className="deck-card cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-cream"
               data-active={o === 0}
-              aria-label={`${o !== 0 ? "Show" : item.youtubeId ? "Watch" : "View case study"}: ${item.name}, ${item.detail}`}
+              aria-label={`${item.youtubeId ? "Watch" : "View case study"}: ${item.name}, ${item.detail}`}
               style={{ "--o": o, "--a": Math.abs(o), zIndex: 5 - Math.abs(o) } as React.CSSProperties}
               onClick={(e) => {
                 // Keyboard presses never follow a swipe.
@@ -96,9 +96,7 @@ export default function Deck({ items }: { items: DeckItem[] }) {
                 <p className="mt-1 text-[16px]">{item.detail}</p>
               </div>
               <span
-                className={`absolute right-5 top-5 flex h-13 w-13 items-center justify-center rounded-full bg-white text-bg transition-opacity duration-300 ${
-                  o === 0 ? "" : "opacity-0"
-                }`}
+                className="absolute right-5 top-5 flex h-13 w-13 items-center justify-center rounded-full bg-white text-bg"
                 aria-hidden="true"
               >
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
