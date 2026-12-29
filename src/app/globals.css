@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
-  Chandler Media design tokens: warm black, soft glass, a vermillion glow.
-  The brand vermillion is kept for that glow, the round "book" button and tiny details.
+  Chandler Media design tokens: warm black, soft glass, no background effects.
+  The brand vermillion is kept for the round "book" button and tiny details.
     --bg        page background (warm near-black)
     --surface   see-through cards and rows; --surface-2 when raised or active
     --line      faint borders; --line-strong for outlines
@@ -61,33 +61,6 @@ body {
 ::selection {
   background: var(--accent);
   color: #fff;
-}
-
-/* The grainy glow behind every page. It scrolls with the page: soft pools
-   of the brand vermillion, stronger on the right, repeating down the page. Each one
-   fades fully to nothing inside its own tile, so there is never a hard edge. */
-body {
-  position: relative;
-  isolation: isolate;
-}
-body::before,
-body::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-body::before {
-  background-image:
-    radial-gradient(62% 800px at 100% 1000px, rgba(214,28,22,0.500) 0%,rgba(214,28,22,0.340) 25%,rgba(214,28,22,0.160) 52%,rgba(214,28,22,0.045) 78%,rgba(214,28,22,0.000) 100%),
-    radial-gradient(48% 640px at 0% 1150px, rgba(214,28,22,0.220) 0%,rgba(214,28,22,0.150) 25%,rgba(214,28,22,0.070) 52%,rgba(214,28,22,0.020) 78%,rgba(214,28,22,0.000) 100%);
-  background-size: 100% 2000px;
-  background-repeat: repeat-y;
-}
-body::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.5;
 }
 
 /* Headlines: tight and plain, sentence case.
