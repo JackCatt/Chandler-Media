@@ -37,11 +37,6 @@ export const site = {
   // CHECK: company number for the footer.
   companyNumber: "",
 
-  // CHECK: an optional silent loop (10-20 seconds, no sound, under 8 MB) that
-  // plays in the showreel frame on the homepage until someone presses play.
-  // Upload to Cloudflare R2 and paste the URL here. Empty shows the poster.
-  heroLoop: "" as string,
-
   /*
     The fanned cards at the top of the homepage. The first one starts in the
     middle. "position" is which part of the still to keep in the tall crop.
@@ -53,13 +48,6 @@ export const site = {
     { still: "/stills/maven.jpg", position: "36% 50%", name: "Maven", detail: "Investment", title: "Putting investment to work", href: "/case-studies/maven" },
     { still: "/stills/company-watch.jpg", position: "58% 50%", name: "Company Watch", detail: "Financial services", title: "Thought leadership on film", youtubeId: "aGqoYMRGuCw", start: 0 },
   ] as DeckItem[],
-
-  showreel: {
-    youtubeId: "BzWvN3N8Yjg",
-    start: 11,
-    // CHECK: a custom poster frame would look sharper than YouTube's thumbnail.
-    poster: "/stills/showreel.jpg" as string | undefined,
-  },
 };
 
 /*
