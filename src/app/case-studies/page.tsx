@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import PageHeader from "@/components/PageHeader";
 import CTABand from "@/components/CTABand";
 import { FilterableGrid, Grid } from "@/components/CaseStudyGrid";
 import { getCaseStudies, toSummary, usedSectors } from "@/lib/case-studies";
-import { MIN_CASE_STUDIES_FOR_FILTER } from "@/lib/site";
+import { isLive, MIN_CASE_STUDIES_FOR_FILTER } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Case studies",
@@ -14,6 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default function CaseStudiesPage() {
+  // Hidden for now: old links go to the homepage. Temporary, so search engines keep the address.
+  if (!isLive("/case-studies")) redirect("/");
+
   const studies = getCaseStudies().map(toSummary);
   // Filtering a handful of films is just friction, so the filter waits until there are enough.
   const sectors = studies.length >= MIN_CASE_STUDIES_FOR_FILTER ? usedSectors(studies) : [];

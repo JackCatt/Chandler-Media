@@ -22,6 +22,8 @@ const tabs = [
 */
 export default function Nav({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
+  // Same rule as the top menu: only link to pages the server says are live.
+  const liveTabs = tabs.filter((t) => t.href.startsWith("/#") || t.href === "/" || items.some((i) => i.href === t.href));
   const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream";
 
   return (
@@ -67,7 +69,7 @@ export default function Nav({ items }: { items: NavItem[] }) {
         className="fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-50 flex items-center justify-center gap-2.5 px-3 md:hidden"
       >
         <ul className="flex h-16 max-w-[330px] flex-1 items-center rounded-full bg-[#0D0A0B]/95 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.5)] backdrop-blur-xl">
-          {tabs.map((t) => {
+          {liveTabs.map((t) => {
             const current = t.href === "/" ? pathname === "/" : pathname.startsWith(t.href);
             return (
               <li key={t.href} className="h-full flex-1">

@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { isLive, site } from "@/lib/site";
 import Button from "../Button";
 import Deck from "./Deck";
 
@@ -17,9 +17,11 @@ export default function Hero() {
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Button href={site.bookingUrl}>Book a 15-minute call</Button>
-          <Button href="/case-studies" variant="ghost" className="max-md:hidden">
-            See the work
-          </Button>
+          {isLive("/case-studies") && (
+            <Button href="/case-studies" variant="ghost" className="max-md:hidden">
+              See the work
+            </Button>
+          )}
         </div>
       </div>
       <div className="mt-9 md:mt-11">
