@@ -1,32 +1,42 @@
 import { reviews, site } from "@/lib/site";
+import Button from "../Button";
+import ScrollReveal from "../ScrollReveal";
 
-/* The last thing on the homepage: what clients say, then the way to get in
-   touch, on the same light panel as the closing section of the other pages. */
+/* The last thing on the homepage: each review in full, in large quiet type,
+   with its best phrases lit up. Then the way to get in touch. */
 export default function Reviews() {
-  const pill =
-    "inline-flex h-13 items-center rounded-full px-7 text-[16px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark";
   return (
-    <section aria-label="What our clients say" className="px-3 pt-10 md:px-5">
-      <div className="rounded-[40px] bg-cream px-7 py-14 text-dark md:rounded-[56px] md:px-12 md:py-24">
-        <ul className="mx-auto grid max-w-[1120px] gap-12 md:grid-cols-2 md:gap-16 lg:gap-24">
-          {reviews.map((r) => (
-            <li key={r.name}>
+    <section aria-label="What our clients say" className="px-6 py-16 md:px-12 md:py-24">
+      <div className="mx-auto max-w-[1200px]">
+        {reviews.map((r, i) => {
+          const parts = r.quote.split(new RegExp(`(${r.highlights.join("|")})`));
+          return (
+            <ScrollReveal key={r.name} className={`max-w-[1040px] ${i % 2 ? "md:ml-auto" : ""} ${i ? "mt-16 md:mt-24" : ""}`}>
               <figure>
-                <blockquote className="text-pretty text-[1.3rem] font-medium leading-[1.4] tracking-[-0.015em] lg:text-[1.6rem] lg:leading-[1.36]">
-                  &ldquo;{r.quote}&rdquo;
+                <blockquote className="text-pretty text-[1.55rem] font-medium leading-[1.28] tracking-[-0.025em] text-[#857B74] md:text-[2.5rem] md:leading-[1.2]">
+                  {parts.map((p, n) =>
+                    r.highlights.includes(p) ? (
+                      <span key={n} className="text-text">
+                        {p}
+                      </span>
+                    ) : (
+                      p
+                    ),
+                  )}
                 </blockquote>
-                <figcaption className="mt-6 text-[17px] text-dark/75">{r.name}</figcaption>
+                <figcaption className="mt-6 flex items-center gap-3 text-[17px] md:text-[19px]">
+                  <span className="h-px w-10 bg-accent" aria-hidden="true" />
+                  {r.name}
+                </figcaption>
               </figure>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-14 flex flex-wrap items-center justify-center gap-3 md:mt-20">
-          <a href={site.bookingUrl} className={`${pill} bg-dark text-text hover:bg-black`}>
-            Book a 15-minute call
-          </a>
-          <a href={`mailto:${site.email}`} className={`${pill} bg-dark/10 hover:bg-dark/15`}>
+            </ScrollReveal>
+          );
+        })}
+        <div className="mt-16 flex flex-wrap items-center gap-3 md:mt-24">
+          <Button href={site.bookingUrl}>Book a 15-minute call</Button>
+          <Button href={`mailto:${site.email}`} variant="ghost">
             Email us
-          </a>
+          </Button>
         </div>
       </div>
     </section>
