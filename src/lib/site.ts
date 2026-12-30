@@ -111,17 +111,20 @@ export const plans = [
   },
 ];
 
-/* Reviews at the foot of the homepage, word for word as they were left. */
+/* Reviews at the foot of the homepage, word for word as they were left.
+   "highlights" are the phrases to light up: they must match the quote exactly. */
 export const reviews = [
   {
     quote:
       "I previously worked with Chandler Media on a large corporate video project - I found the team dedicated, very friendly and incredibly talented. Was so happy with the result I\u2019ll be using them again very soon in my new role. Would 100% recommend for any business project.",
     name: "Rebecca Prince-Ward",
+    highlights: ["dedicated, very friendly and incredibly talented", "Would 100% recommend"],
   },
   {
     quote:
       "Katie and her incredible team have provided us with numerous videos of our beautiful venue, parklands, and team videos for the past few years. The end product is always beautifully captured, well represented of what we have requested, and to an incredibly high standard. Always a quick turn around, and quick response over phone and email. We would highly recommend Chandler Media for all video content.",
     name: "Olivia Dibden",
+    highlights: ["always beautifully captured", "an incredibly high standard", "Always a quick turn around"],
   },
 ];
 
