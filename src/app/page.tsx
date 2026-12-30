@@ -5,8 +5,7 @@ import Spec from "@/components/home/Spec";
 import Work from "@/components/home/Work";
 import Process from "@/components/home/Process";
 import Programmes from "@/components/home/Programmes";
-import Testimonial from "@/components/home/Testimonial";
-import CTABand from "@/components/CTABand";
+import Reviews from "@/components/home/Reviews";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -25,8 +24,7 @@ export default function Home() {
       <Work />
       <Process />
       <Programmes />
-      <Testimonial />
-      <CTABand />
+      <Reviews />
     </>
   );
 }
