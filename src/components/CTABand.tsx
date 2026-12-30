@@ -2,11 +2,11 @@ import { site } from "@/lib/site";
 
 /* The closing call to action: one light panel on an otherwise dark page. */
 export default function CTABand({
-  title = "One closed deal usually pays for it.",
-  text = "Book a 15-minute call. We\u2019ll tell you whether your customer\u2019s story would make a strong case study, and exactly what it would take.",
+  title,
+  text,
 }: {
-  title?: string;
-  text?: string;
+  title: string;
+  text: string;
 }) {
   const pill =
     "inline-flex h-13 items-center rounded-full px-7 text-[16px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark";
