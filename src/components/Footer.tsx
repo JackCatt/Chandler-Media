@@ -5,7 +5,7 @@ import Check from "./Check";
 
 const allColumns = [
   {
-    title: "Work",
+    title: "Explore",
     links: [
       { href: "/case-studies", label: "Case studies" },
       { href: "/how-it-works", label: "How it works" },

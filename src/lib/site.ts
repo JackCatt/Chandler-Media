@@ -63,7 +63,9 @@ export const showDrafts =
   Pages that exist. Links to anything else are hidden on the live site, so
   visitors never hit a 404. Add each page here as it's built.
 */
-export const livePages = ["/", "/case-studies", "/how-it-works"];
+// "/case-studies" (the Work page) is hidden while it's being built. Add it back
+// here to bring back the page and every link to it.
+export const livePages = ["/", "/how-it-works"];
 
 export const isLive = (href: string) =>
   showDrafts || livePages.some((p) => href === p || href.startsWith(p + "#") || href.startsWith(p + "?"));

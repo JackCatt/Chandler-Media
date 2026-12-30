@@ -8,7 +8,7 @@ import CTABand from "@/components/CTABand";
 import SectionLabel from "@/components/SectionLabel";
 import ScrollReveal from "@/components/ScrollReveal";
 import Check from "@/components/Check";
-import { showDrafts } from "@/lib/site";
+import { isLive, showDrafts } from "@/lib/site";
 import { getCaseStudies, getCaseStudy, posterFor, toSummary } from "@/lib/case-studies";
 
 export const dynamicParams = false;
@@ -85,8 +85,8 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
           <nav aria-label="Breadcrumb" className="mb-8">
             <ol className="quiet-label flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/case-studies" className="transition-colors duration-200 hover:text-text">
-                  Case studies
+                <Link href={isLive("/case-studies") ? "/case-studies" : "/"} className="transition-colors duration-200 hover:text-text">
+                  {isLive("/case-studies") ? "Case studies" : "Home"}
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
@@ -192,12 +192,14 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
                   More case studies
                 </h2>
               </div>
-              <Link
-                href="/case-studies"
-                className="self-start border-b border-line-strong pb-1 text-[14px] text-text hover:border-text md:self-auto"
-              >
-                All case studies →
-              </Link>
+              {isLive("/case-studies") && (
+                <Link
+                  href="/case-studies"
+                  className="self-start border-b border-line-strong pb-1 text-[14px] text-text hover:border-text md:self-auto"
+                >
+                  All case studies →
+                </Link>
+              )}
             </div>
             <div className="grid gap-6 md:grid-cols-2">
               {others.map((s, i) => (
